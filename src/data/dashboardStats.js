@@ -1,7 +1,6 @@
-'use client'
 import { Box, ShoppingCart, Person, ChartColumn } from '@gravity-ui/icons'
 import StatsGrid from '@/components/dashboard/StatsGrid'
-// import DataTable from '@/components/dashboard/DataTable'
+import DataTable from '@/components/dashboard/DataTable'
 
 import Link from 'next/link'
 
@@ -147,7 +146,7 @@ export default function ExporterDashboard() {
       <StatsGrid title='Exporter Overview' stats={exporterStats} />
 
       {/* Recent Orders Table */}
-      {/* <DataTable
+      <DataTable
         title='Recent Orders'
         description='Monitor your latest buyer orders and their status.'
         columns={orderColumns}
@@ -164,7 +163,7 @@ export default function ExporterDashboard() {
             View All Orders
           </Link>
         }
-      /> */}
+      />
     </div>
   )
 }

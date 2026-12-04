@@ -4,6 +4,7 @@ import GalleryManager from '@/components/GalleryManager'
 import QuotesManager from '@/components/dashboard/QuotesManager'
 import FeaturedProductsCarousel from '@/components/product/FeaturedProductsCarousel'
 
+export const dynamic = 'force-dynamic'
 const ExporterDashboardHomePage = async () => {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
