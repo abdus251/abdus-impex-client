@@ -124,7 +124,8 @@ export default function Navbar() {
             className='inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100 xl:text-sm'
           >
             <span>💬</span>
-            <span>+8801913475179</span>
+            <span>WhatsApp</span>
+            {/* <span>+8801913475179</span> */}
           </a>
 
           {isPending ? (
@@ -178,7 +179,7 @@ export default function Navbar() {
             className='inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100'
           >
             <span>💬</span>
-            <span>+8801913475179</span>
+            {/* <span>+8801913475179</span> */}
           </a>
 
           <button
