@@ -292,7 +292,7 @@ export default function Navbar() {
                   Sign In
                 </Link>
                 <Link
-                  href='/auth/register'
+                  href='/auth/signup'
                   onClick={closeMenu}
                   className='border-b border-gray-100 py-3 text-sm font-semibold text-blue-700'
                 >
