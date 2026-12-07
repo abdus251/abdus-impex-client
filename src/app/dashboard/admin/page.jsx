@@ -1,20 +1,31 @@
-// import StatsGrid from '@/components/dashboard/StatsGrid'
-// import { adminStats } from '@/data/dashboardStats'
-
-// export default function AdminDashboard() {
-//   return (
-//     <div className='space-y-8 p-6'>
-//       <StatsGrid title='Admin Overview' stats={adminStats} />
-//     </div>
-//   )
-// }
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { auth } from '@/lib/auth'
 
 import StatsGrid from '@/components/dashboard/StatsGrid'
 import { adminStats } from '@/data/dashboardStats'
 
-export default function AdminDashboard() {
-  console.log('adminStats:', adminStats)
-  console.log('Is adminStats an array?', Array.isArray(adminStats))
+export const dynamic = 'force-dynamic'
+
+export default async function AdminDashboard() {
+  // Get current session
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+
+  // Not logged in
+  if (!session?.user) {
+    redirect('/auth/login')
+  }
+
+  // Role-based access control
+  if (session.user.role !== 'admin') {
+    if (session.user.role === 'exporter') {
+      redirect('/dashboard/exporter')
+    }
+
+    redirect('/')
+  }
 
   return (
     <div className='space-y-8 p-6'>

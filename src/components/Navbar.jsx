@@ -10,8 +10,7 @@ import {
   ListUl,
   ChevronDown,
 } from '@gravity-ui/icons'
-// আপনার প্রজেক্টের পাথ অনুযায়ী useSession ও signout হুক ইমপোর্ট করুন (যেমন: Better-Auth)
-// import { useSession, signOut } from '@/lib/auth-client'
+import { useSession, signOut } from '@/lib/auth-client'
 
 const productSubmenus = [
   { name: 'All Products', href: '/products' },
@@ -19,14 +18,6 @@ const productSubmenus = [
   { name: 'Jute Item', href: '/products?category=jute' },
   { name: 'Agriculture Item', href: '/products?category=agriculture' },
   { name: 'Dry Fruits Item', href: '/products?category=dryfruit' },
-]
-
-const navLinks = [
-  { name: 'Home', href: '/' },
-  { name: 'Products', href: '/products', submenus: productSubmenus },
-  { name: 'Gallery', href: '/gallery' },
-  { name: 'About Us', href: '/about' },
-  { name: 'Contact', href: '/contact' },
 ]
 
 const WHATSAPP_URL = `https://wa.me/8801913475179?text=${encodeURIComponent(
@@ -37,21 +28,36 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false)
 
-  // ডামি ডেটা (আপনার প্রজেক্টের useSession হুক দিয়ে এটি রিপ্লেস করে নেবেন)
-  // const { data: session, isPending } = useSession()
-  // const user = session?.user
-
-  const isPending = false
-  const user = null
-
+  const { data: session, isPending } = useSession()
+  const user = session?.user
   const closeMenu = () => {
     setIsOpen(false)
     setMobileProductsOpen(false)
   }
 
   const handleSignOut = async () => {
-    // await signOut()
+    await signOut()
     console.log('Signed out')
+  }
+
+  const navLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'Products', href: '/products', submenus: productSubmenus },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+    { label: 'Gallery', href: '/gallery' },
+  ]
+
+  const dashboardLink = {
+    exporter: '/dashboard/exporter',
+    admin: '/dashboard/admin',
+  }
+
+  if (user?.email && dashboardLink[user?.role]) {
+    navLinks.push({
+      label: 'Dashboard',
+      href: dashboardLink[user.role],
+    })
   }
 
   return (
@@ -81,12 +87,12 @@ export default function Navbar() {
         <div className='hidden items-center gap-8 lg:flex'>
           {navLinks.map((link) =>
             link.submenus ? (
-              <div key={link.name} className='group relative py-6'>
+              <div key={link.label} className='group relative py-6'>
                 <Link
                   href={link.href}
                   className='inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 transition-colors hover:text-blue-700'
                 >
-                  {link.name}
+                  {link.label}
                   <ChevronDown className='h-4 w-4 transition-transform duration-200 group-hover:rotate-180' />
                 </Link>
 
@@ -105,11 +111,11 @@ export default function Navbar() {
               </div>
             ) : (
               <Link
-                key={link.name}
+                key={link.label}
                 href={link.href}
                 className='text-sm font-semibold text-gray-700 transition-colors hover:text-blue-700'
               >
-                {link.name}
+                {link.label}
               </Link>
             ),
           )}
@@ -143,13 +149,15 @@ export default function Navbar() {
               >
                 Sign Out
               </button>
-              <Link
-                href='/dashboard'
-                className='flex items-center gap-2 text-sm font-semibold text-gray-700 transition hover:text-blue-700'
-              >
-                <Person className='h-4 w-4' />
-                Dashboard
-              </Link>
+              {dashboardLink[user?.role] && (
+                <Link
+                  href={dashboardLink[user.role]}
+                  className='flex items-center gap-2 text-sm font-semibold text-gray-700 transition hover:text-blue-700'
+                >
+                  <Person className='h-4 w-4' />
+                  Dashboard
+                </Link>
+              )}
             </>
           ) : (
             <Link
@@ -204,14 +212,14 @@ export default function Navbar() {
           <div className='flex flex-col'>
             {navLinks.map((link) =>
               link.submenus ? (
-                <div key={link.name} className='border-b border-gray-100'>
+                <div key={link.label} className='border-b border-gray-100'>
                   <div className='flex items-center justify-between py-3'>
                     <Link
                       href={link.href}
                       onClick={closeMenu}
                       className='text-sm font-semibold text-gray-700 transition hover:text-blue-700'
                     >
-                      {link.name}
+                      {link.label}
                     </Link>
                     <button
                       type='button'
@@ -232,12 +240,12 @@ export default function Navbar() {
                     <div className='mb-3 ml-3 flex flex-col space-y-1 border-l-2 border-blue-100 pl-3'>
                       {link.submenus.map((sub) => (
                         <Link
-                          key={sub.name}
+                          key={sub.label}
                           href={sub.href}
                           onClick={closeMenu}
                           className='rounded-md py-2 text-sm font-medium text-gray-600 transition hover:text-blue-700'
                         >
-                          {sub.name}
+                          {sub.label}
                         </Link>
                       ))}
                     </div>
@@ -245,12 +253,12 @@ export default function Navbar() {
                 </div>
               ) : (
                 <Link
-                  key={link.name}
+                  key={link.label}
                   href={link.href}
                   onClick={closeMenu}
                   className='border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 transition hover:text-blue-700'
                 >
-                  {link.name}
+                  {link.label}
                 </Link>
               ),
             )}
@@ -264,14 +272,16 @@ export default function Navbar() {
                 <div className='border-b border-gray-100 py-3 text-sm font-medium text-gray-800'>
                   Hi, <span className='font-semibold'>{user.name}</span>!
                 </div>
-                <Link
-                  href='/dashboard'
-                  onClick={closeMenu}
-                  className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-blue-700'
-                >
-                  <Person className='h-4 w-4' />
-                  Dashboard
-                </Link>
+                {dashboardLink[user?.role] && (
+                  <Link
+                    href={dashboardLink[user.role]}
+                    onClick={closeMenu}
+                    className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-blue-700'
+                  >
+                    <Person className='h-4 w-4' />
+                    Dashboard
+                  </Link>
+                )}
                 <button
                   onClick={() => {
                     handleSignOut()
