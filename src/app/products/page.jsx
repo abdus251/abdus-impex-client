@@ -90,6 +90,7 @@ export default async function ProductsPage({ searchParams }) {
       <div className='pb-'>
         <FeaturedProductsCarousel products={products} />
       </div>
+
       {/* Product Grid */}
       {products.length === 0 ? (
         <div className='rounded-2xl border border-gray-200 bg-white p-12 text-center shadow-sm'>

@@ -3,28 +3,24 @@ import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
 
 import ProductsTable from '@/components/dashboard/ProductsTable'
-import GalleryManager from '@/components/GalleryManager'
 import QuotesManager from '@/components/dashboard/QuotesManager'
+import DashboardStats from '@/components/dashboard/DashboardStats'
 
 export const dynamic = 'force-dynamic'
 
 export default async function ExporterDashboardHomePage() {
-  // 1. Get current user session
+  // Get current user session
   const session = await auth.api.getSession({
     headers: await headers(),
   })
 
-  // 2. Not logged in
+  // Not logged in
   if (!session?.user) {
     redirect('/auth/login')
   }
 
-  // 3. Role-based access control
-  if (session.user.role === 'admin') {
-    redirect('/dashboard/admin')
-  }
-
-  if (session.user.role !== 'exporter') {
+  // Admin and Exporter can access this page
+  if (!['admin', 'exporter'].includes(session.user.role)) {
     redirect('/')
   }
 
@@ -59,10 +55,9 @@ export default async function ExporterDashboardHomePage() {
           View, update and manage your existing products
         </p>
       </div>
-
+      <DashboardStats />
       <ProductsTable initialProducts={products} />
       <QuotesManager />
-      <GalleryManager />
     </div>
   )
 }

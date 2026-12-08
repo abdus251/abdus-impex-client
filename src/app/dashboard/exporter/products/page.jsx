@@ -19,9 +19,8 @@ const ExporterProducts = async () => {
             Manage available products for international buyers
           </p>
         </div>
-
         <Link
-          href='/dashboard/exporter/add-product'
+          href='/dashboard/exporter/products/new'
           className='inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition'
         >
           + Add New Product

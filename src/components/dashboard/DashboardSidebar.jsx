@@ -2,6 +2,7 @@ import {
   Bell,
   Briefcase,
   Envelope,
+  FolderPlus,
   Gear,
   House,
   LayoutSideContentLeft,
@@ -10,15 +11,16 @@ import {
   Plus,
 } from '@gravity-ui/icons'
 import { Button, Drawer } from '@heroui/react'
+import { Package } from 'lucide-react'
 import Link from 'next/link'
 
 export function DashboardSidebar() {
   const navItems = [
     { icon: House, href: '/dashboard/exporter', label: 'Home' },
     {
-      icon: Magnifier,
+      icon: Package,
       href: '/dashboard/exporter/products',
-      label: 'Products',
+      label: 'All Products',
     },
     {
       icon: Plus,
@@ -30,9 +32,11 @@ export function DashboardSidebar() {
       href: '/dashboard/exporter/company',
       label: 'Company Profile',
     },
-    { icon: Envelope, href: '/dashboard/exporter/messages', label: 'Messages' },
-    { icon: Person, href: '/dashboard/exporter/profile', label: 'Profile' },
-    { icon: Gear, href: '/dashboard/exporter/settings', label: 'Settings' },
+    {
+      icon: FolderPlus,
+      href: '/dashboard/exporter/add-photo',
+      label: 'Add Photo / Video',
+    },
   ]
 
   const navContent = (
