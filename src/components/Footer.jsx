@@ -10,6 +10,7 @@ import {
   Box,
   Person,
 } from '@gravity-ui/icons'
+import Image from 'next/image'
 
 const quickLinks = [
   { name: 'Home', href: '/' },
@@ -33,9 +34,9 @@ const buyerLinks = [
 ]
 
 const linkStyle =
-  'group inline-flex items-center gap-2 text-sm text-slate-400 transition-all duration-300 hover:translate-x-1 hover:text-sky-400'
+  'group inline-flex items-center gap-2 text-sm text-slate-400 transition-all duration-300 hover:translate-x-1 hover:text-[#D4A63C]'
 
-const iconStyle = 'h-5 w-5 shrink-0 text-sky-400'
+const iconStyle = 'h-5 w-5 shrink-0 text-[#D4A63C]'
 
 export default function Footer() {
   return (
@@ -60,7 +61,7 @@ export default function Footer() {
 
                 <h2 className='max-w-xl text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl'>
                   Let's Build Your
-                  <span className='block text-sky-300'>
+                  <span className='block text-[#E5BC62]'>
                     Global Trade Future.
                   </span>
                 </h2>
@@ -93,19 +94,17 @@ export default function Footer() {
       <div className='relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:px-8'>
         {/* Company */}
         <div className='lg:col-span-4'>
-          <Link href='/' className='group inline-flex items-center gap-3'>
-            <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 text-white shadow-lg shadow-blue-900/30 transition-transform duration-300 group-hover:rotate-6'>
-              <Globe className='h-7 w-7' />
-            </div>
-
-            <div>
-              <h2 className='text-2xl font-extrabold tracking-tight text-white'>
-                Abdus <span className='text-sky-400'>ImpeX</span>
-              </h2>
-              <p className='mt-0.5 text-[10px] font-semibold uppercase tracking-[3px] text-slate-400'>
-                Import & Export
-              </p>
-            </div>
+          {/* LOGO */}
+          <Link href='/' className='flex min-w-0 shrink-0 items-center'>
+            <Image
+              src='/images/abdus-impeX-global-trade-logo-white.png'
+              alt='Abdus ImpeX Global Trade'
+              width={440}
+              height={140}
+              priority
+              sizes='(max-width: 480px) 125px, (max-width: 640px) 145px, (max-width: 768px) 165px, (max-width: 1024px) 185px, 220px'
+              className='block h-auto w-[125px] object-contain min-[480px]:w-[145px] sm:w-[165px] md:w-[185px] lg:w-[220px]'
+            />
           </Link>
 
           <p className='mt-7 max-w-sm text-sm leading-7 text-slate-400'>
@@ -120,7 +119,7 @@ export default function Footer() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='Facebook'
-              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-sky-500 hover:text-white'
+              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
             >
               f
             </a>
@@ -130,7 +129,7 @@ export default function Footer() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='LinkedIn'
-              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-sky-500 hover:text-white'
+              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
             >
               in
             </a>
@@ -140,7 +139,7 @@ export default function Footer() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='Instagram'
-              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-lg text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-sky-500 hover:text-white'
+              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-lg text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
             >
               ◎
             </a>
@@ -157,7 +156,7 @@ export default function Footer() {
             {quickLinks.map((link) => (
               <li key={link.name}>
                 <Link href={link.href} className={linkStyle}>
-                  <span className='h-1 w-1 rounded-full bg-sky-500 opacity-0 transition-opacity group-hover:opacity-100' />
+                  <span className='h-1 w-1 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   {link.name}
                 </Link>
               </li>
@@ -168,7 +167,7 @@ export default function Footer() {
         {/* Products */}
         <div className='lg:col-span-3'>
           <h3 className='mb-7 flex items-center gap-2 text-sm font-bold uppercase tracking-[2px] text-white'>
-            <Box className='h-5 w-5 text-sky-400' />
+            <Box className='h-5 w-5 text-[#D4A63C]' />
             Our Products
           </h3>
 
@@ -176,7 +175,7 @@ export default function Footer() {
             {productLinks.map((link) => (
               <li key={link.name}>
                 <Link href={link.href} className={linkStyle}>
-                  <span className='h-1 w-1 rounded-full bg-sky-500 opacity-0 transition-opacity group-hover:opacity-100' />
+                  <span className='h-1 w-1 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   {link.name}
                 </Link>
               </li>
@@ -184,7 +183,7 @@ export default function Footer() {
           </ul>
 
           <h3 className='mb-6 mt-10 flex items-center gap-2 text-sm font-bold uppercase tracking-[2px] text-white'>
-            <Person className='h-5 w-5 text-sky-400' />
+            <Person className='h-5 w-5 text-[#D4A63C]' />
             Buyer Support
           </h3>
 
@@ -207,7 +206,7 @@ export default function Footer() {
 
           <ul className='space-y-6'>
             <li className='flex items-start gap-4'>
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10'>
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
                 <GeoPin className={iconStyle} />
               </div>
 
@@ -222,7 +221,7 @@ export default function Footer() {
             </li>
 
             <li className='flex items-start gap-4'>
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10'>
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
                 <Envelope className={iconStyle} />
               </div>
 
@@ -232,7 +231,7 @@ export default function Footer() {
                 </p>
                 <a
                   href='mailto:hello@yourdomain.com'
-                  className='mt-1 block break-all text-sm text-slate-300 transition-colors hover:text-sky-400'
+                  className='mt-1 block break-all text-sm text-slate-300 transition-colors hover:text-[#D4A63C]'
                 >
                   hello@yourdomain.com
                 </a>
@@ -240,8 +239,8 @@ export default function Footer() {
             </li>
 
             <li className='flex items-start gap-4'>
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10'>
-                <span className='text-lg text-sky-400'>☎</span>
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
+                <span className='text-lg text-[#D4A63C]'>☎</span>
               </div>
 
               <div>
@@ -250,7 +249,7 @@ export default function Footer() {
                 </p>
                 <a
                   href='tel:+8801000000000'
-                  className='mt-1 block text-sm text-slate-300 transition-colors hover:text-sky-400'
+                  className='mt-1 block text-sm text-slate-300 transition-colors hover:text-[#D4A63C]'
                 >
                   +880 1XXXXXXXXX
                 </a>
@@ -260,7 +259,7 @@ export default function Footer() {
 
           <Link
             href='/contact'
-            className='group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300'
+            className='group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#D4A63C] transition-colors hover:text-[#E5BC62]'
           >
             Contact Our Team
             <ArrowRight className='h-4 w-4 transition-transform duration-300 group-hover:translate-x-1' />
@@ -278,28 +277,28 @@ export default function Footer() {
           <div className='flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-slate-500'>
             <Link
               href='/privacy-policy'
-              className='transition-colors hover:text-sky-400'
+              className='transition-colors hover:text-[#D4A63C]'
             >
               Privacy Policy
             </Link>
 
             <Link
               href='/terms-and-conditions'
-              className='transition-colors hover:text-sky-400'
+              className='transition-colors hover:text-[#D4A63C]'
             >
               Terms & Conditions
             </Link>
 
             <Link
               href='/refund-policy'
-              className='transition-colors hover:text-sky-400'
+              className='transition-colors hover:text-[#D4A63C]'
             >
               Refund Policy
             </Link>
           </div>
 
           <p className='flex items-center gap-2 text-xs font-medium text-slate-500'>
-            <Globe className='h-4 w-4 text-sky-500' />
+            <Globe className='h-4 w-4 text-[#D4A63C]' />
             Made in Bangladesh
           </p>
         </div>

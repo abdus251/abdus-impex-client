@@ -94,21 +94,21 @@ export default function LoginPage() {
   }
 
   return (
-    <main className='flex min-h-[calc(100vh-80px)] items-center justify-center bg-slate-50 px-4 py-12'>
+    <main className='flex min-h-[calc(100vh-80px)] items-center justify-center bg-[#F3F6FA] px-4 py-12'>
       <div className='w-full max-w-md'>
         {/* Login Card */}
-        <div className='rounded-2xl border border-gray-200 bg-white p-6 shadow-lg sm:p-8'>
+        <div className='rounded-2xl border border-[#DCE3EC] bg-white p-6 shadow-lg sm:p-8'>
           {/* Heading */}
           <div className='mb-8 text-center'>
-            <div className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-800 text-2xl font-bold text-white'>
+            <div className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#0B1F3A] text-2xl font-bold text-[#D4A63C]'>
               A
             </div>
 
-            <h1 className='text-2xl font-bold tracking-tight text-gray-900'>
+            <h1 className='text-2xl font-bold tracking-tight text-[#0B1F3A]'>
               Welcome Back
             </h1>
 
-            <p className='mt-2 text-sm text-gray-500'>
+            <p className='mt-2 text-sm text-[#64748B]'>
               Sign in to your Abdus ImpeX account.
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor='email'
-                className='mb-2 block text-sm font-semibold text-gray-700'
+                className='mb-2 block text-sm font-semibold text-[#0B1F3A]'
               >
                 Email Address
               </label>
@@ -153,7 +153,7 @@ export default function LoginPage() {
                 value={formData.email}
                 onChange={handleChange}
                 disabled={loading}
-                className='w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100'
+                className='w-full rounded-lg border border-[#DCE3EC] px-4 py-3 text-sm text-[#0B1F3A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20 disabled:bg-[#F3F6FA]'
               />
             </div>
 
@@ -162,7 +162,7 @@ export default function LoginPage() {
               <div className='mb-2 flex items-center justify-between'>
                 <label
                   htmlFor='password'
-                  className='block text-sm font-semibold text-gray-700'
+                  className='block text-sm font-semibold text-[#0B1F3A]'
                 >
                   Password
                 </label>
@@ -178,14 +178,14 @@ export default function LoginPage() {
                   value={formData.password}
                   onChange={handleChange}
                   disabled={loading}
-                  className='w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100'
+                  className='w-full rounded-lg border border-[#DCE3EC] px-4 py-3 pr-12 text-sm text-[#0B1F3A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20 disabled:bg-[#F3F6FA]'
                 />
 
                 <button
                   type='button'
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-blue-700'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] transition hover:text-[#B18420]'
                 >
                   {showPassword ? (
                     <EyeSlash className='h-5 w-5' />
@@ -200,19 +200,19 @@ export default function LoginPage() {
             <button
               type='submit'
               disabled={loading}
-              className='flex w-full items-center justify-center rounded-lg bg-blue-800 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
+              className='flex w-full items-center justify-center rounded-lg bg-[#0B1F3A] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#16375F] focus:outline-none focus:ring-2 focus:ring-[#D4A63C] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
             >
               {loading ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
           {/* Signup Link */}
-          <div className='mt-7 border-t border-gray-100 pt-6 text-center'>
-            <p className='text-sm text-gray-600'>
+          <div className='mt-7 border-t border-[#DCE3EC] pt-6 text-center'>
+            <p className='text-sm text-[#526174]'>
               Don&apos;t have an account?{' '}
               <Link
                 href='/auth/signup'
-                className='font-semibold text-blue-700 transition hover:text-blue-900'
+                className='font-semibold text-[#B18420] transition hover:text-[#0B1F3A]'
               >
                 Create Account
               </Link>
@@ -224,7 +224,7 @@ export default function LoginPage() {
         <div className='mt-6 text-center'>
           <Link
             href='/'
-            className='text-sm font-medium text-gray-500 transition hover:text-blue-700'
+            className='text-sm font-medium text-[#64748B] transition hover:text-[#B18420]'
           >
             ← Back to Home
           </Link>

@@ -1,22 +1,24 @@
-import React from 'react'
 import Link from 'next/link'
-import FeaturedProductsCarousel from '@/components/product/FeaturedProductsCarousel'
 
 const CATEGORY_TABS = [
   { label: 'All Products', value: '', href: '/products' },
   {
-    label: 'Garments Item',
+    label: 'Garments',
     value: 'garments',
     href: '/products?category=garments',
   },
-  { label: 'Jute Item', value: 'jute', href: '/products?category=jute' },
   {
-    label: 'Agriculture Item',
+    label: 'Jute',
+    value: 'jute',
+    href: '/products?category=jute',
+  },
+  {
+    label: 'Agriculture',
     value: 'agriculture',
     href: '/products?category=agriculture',
   },
   {
-    label: 'Dry Fruits Item',
+    label: 'Dry Fruits & Spices',
     value: 'dryfruit',
     href: '/products?category=dryfruit',
   },
@@ -24,6 +26,7 @@ const CATEGORY_TABS = [
 
 async function getProducts(category) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+
   const queryString = category
     ? `?category=${encodeURIComponent(category)}`
     : ''
@@ -32,8 +35,19 @@ async function getProducts(category) {
     const res = await fetch(`${baseUrl}/api/products${queryString}`, {
       cache: 'no-store',
     })
-    if (!res.ok) return []
-    return await res.json()
+
+    if (!res.ok) {
+      console.error('Products API Error:', res.status)
+      return []
+    }
+
+    const data = await res.json()
+
+    return Array.isArray(data)
+      ? data
+      : Array.isArray(data.products)
+        ? data.products
+        : []
   } catch (error) {
     console.error('Failed to fetch products:', error)
     return []
@@ -42,7 +56,16 @@ async function getProducts(category) {
 
 export default async function ProductsPage({ searchParams }) {
   const resolvedParams = await searchParams
-  const activeCategory = (resolvedParams?.category || '').toLowerCase()
+
+  const requestedCategory = (resolvedParams?.category || '').toLowerCase()
+  const requestedProductId = resolvedParams?.productId || ''
+
+  const activeCategory = CATEGORY_TABS.some(
+    (tab) => tab.value === requestedCategory,
+  )
+    ? requestedCategory
+    : ''
+
   const products = await getProducts(activeCategory)
 
   const currentTab =
@@ -51,34 +74,64 @@ export default async function ProductsPage({ searchParams }) {
 
   return (
     <main className='mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8'>
-      {/* Header */}
-      <div className='flex flex-col justify-between gap-4 border-b border-gray-200 pb-6 md:flex-row md:items-end'>
-        <div>
-          <span className='inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold tracking-wide text-blue-700 uppercase'>
-            Export Catalog
+      {/* Page Header */}
+      <section className='border-b border-[#DCE3EC] pb-6'>
+        <div className='flex flex-col justify-between gap-5 md:flex-row md:items-end'>
+          <div>
+            <span className='inline-block rounded-full border border-[#D4A63C]/30 bg-[#F3F6FA] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#0B1F3A]'>
+              Abdus ImpeX · Export Catalogue
+            </span>
+
+            <h1 className='mt-3 text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl'>
+              {currentTab.label}
+            </h1>
+
+            <p className='mt-2 max-w-2xl text-sm leading-6 text-[#526174] sm:text-base'>
+              Explore our export products and sourcing opportunities. Contact us
+              for product specifications, current prices and customized export
+              quotations.
+            </p>
+          </div>
+
+          <div className='rounded-xl border border-[#DCE3EC] bg-[#F3F6FA] px-5 py-3'>
+            <p className='text-xs font-medium text-[#64748B]'>
+              Available Catalogue
+            </p>
+
+            <p className='mt-1 text-2xl font-bold text-[#0B1F3A]'>
+              {products.length}
+              <span className='ml-2 text-sm font-medium text-[#64748B]'>
+                Products
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Category Filter */}
+      <section>
+        <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
+          <h2 className='text-sm font-bold text-[#0B1F3A]'>
+            Browse Categories
+          </h2>
+
+          <span className='text-xs text-[#64748B]'>
+            Select a category to explore
           </span>
-          <h1 className='mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl'>
-            {currentTab.label}
-          </h1>
-          <p className='mt-1 text-sm text-gray-600 sm:text-base'>
-            Showing {products.length}{' '}
-            {products.length === 1 ? 'product' : 'products'} available for
-            sourcing.
-          </p>
         </div>
 
-        {/* Category Filter Bar */}
         <div className='flex flex-wrap gap-2'>
           {CATEGORY_TABS.map((tab) => {
             const isActive = tab.value === activeCategory
+
             return (
               <Link
-                key={tab.label}
+                key={tab.value || 'all'}
                 href={tab.href}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                   isActive
-                    ? 'bg-blue-800 text-white shadow-xs'
-                    : 'border border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:text-blue-700'
+                    ? 'border border-[#D4A63C] bg-[#0B1F3A] text-white shadow-sm'
+                    : 'border border-[#DCE3EC] bg-white text-[#263548] hover:border-[#D4A63C] hover:bg-[#F3F6FA] hover:text-[#0B1F3A]'
                 }`}
               >
                 {tab.label}
@@ -86,23 +139,32 @@ export default async function ProductsPage({ searchParams }) {
             )
           })}
         </div>
-      </div>
-      <div className='pb-'>
-        <FeaturedProductsCarousel products={products} />
+      </section>
+
+      {/* Product Count */}
+      <div className='flex items-center justify-between border-b border-[#DCE3EC] pb-3'>
+        <h2 className='text-lg font-bold text-[#0B1F3A]'>{currentTab.label}</h2>
+
+        <span className='text-sm text-[#64748B]'>
+          {products.length} results
+        </span>
       </div>
 
       {/* Product Grid */}
       {products.length === 0 ? (
-        <div className='rounded-2xl border border-gray-200 bg-white p-12 text-center shadow-sm'>
-          <h2 className='text-lg font-bold text-gray-900'>
-            No products found in {currentTab.label}
+        <div className='rounded-2xl border border-[#DCE3EC] bg-white px-6 py-16 text-center shadow-sm'>
+          <h2 className='text-xl font-bold text-[#0B1F3A]'>
+            No Products Found
           </h2>
-          <p className='mt-1 text-sm text-gray-600'>
-            Try viewing all products or check another category.
+
+          <p className='mt-2 text-sm text-[#64748B]'>
+            No products are currently available in this category. Please explore
+            our full catalogue.
           </p>
+
           <Link
             href='/products'
-            className='mt-5 inline-block rounded-xl bg-blue-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900'
+            className='mt-6 inline-flex rounded-xl bg-[#D4A63C] px-5 py-3 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#E5BC62]'
           >
             View All Products
           </Link>
@@ -114,97 +176,129 @@ export default async function ProductsPage({ searchParams }) {
               product.image ||
               'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/demo1.jpg'
 
+            const productId = product._id
+
+            const quoteHref = `/request-quote?product=${encodeURIComponent(
+              product.title || '',
+            )}`
+
+            const isAvailable =
+              String(product.status || '').toLowerCase() === 'available'
+
             return (
               <article
-                key={product._id}
-                className='flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md'
+                key={productId}
+                className='group flex flex-col overflow-hidden rounded-2xl border border-[#DCE3EC] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg'
               >
-                <div>
-                  <div className='relative aspect-[4/3] w-full overflow-hidden bg-gray-100'>
-                    <img
-                      src={imageSrc}
-                      alt={product.title || 'Product'}
-                      className='h-full w-full object-cover'
-                    />
-                    {product.category && (
-                      <span className='absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-blue-700 shadow-xs'>
-                        {product.category}
-                      </span>
-                    )}
-                  </div>
+                {/* Product Image */}
+                <div className='relative aspect-[4/3] overflow-hidden bg-[#F3F6FA]'>
+                  <img
+                    src={imageSrc}
+                    alt={product.title || 'Export product'}
+                    loading='lazy'
+                    className='h-full w-full object-cover transition duration-500 group-hover:scale-105'
+                  />
 
-                  <div className='space-y-2 p-5'>
-                    <h2 className='text-lg font-bold text-gray-900'>
-                      {product.title}
-                    </h2>
-                    <p className='line-clamp-2 text-sm text-gray-600'>
-                      {product.description || 'Export quality product.'}
-                    </p>
-                  </div>
+                  {product.category && (
+                    <span className='absolute left-3 top-3 rounded-full border border-[#D4A63C]/40 bg-[#0B1F3A]/95 px-3 py-1 text-xs font-semibold capitalize text-white shadow-sm'>
+                      {product.category}
+                    </span>
+                  )}
+
+                  <span
+                    className={`absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-semibold ${
+                      isAvailable
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-amber-100 text-amber-700'
+                    }`}
+                  >
+                    {isAvailable ? 'Available' : 'On Request'}
+                  </span>
                 </div>
 
-                <div className='flex items-center justify-between border-t border-gray-100 px-5 py-4'>
+                {/* Product Information */}
+                <div className='flex flex-1 flex-col p-5'>
                   <div>
-                    <span className='block text-xs text-gray-500'>
-                      Unit Price
-                    </span>
-                    <span className='text-lg font-bold text-gray-900'>
-                      ${product.pricePerUnit}
-                      <span className='text-xs font-normal text-gray-500'>
-                        {' '}
-                        / {product.unit || 'unit'}
-                      </span>
-                    </span>
+                    <h3 className='text-lg font-bold text-[#0B1F3A] transition group-hover:text-[#B18420]'>
+                      {product.title || 'Untitled Product'}
+                    </h3>
+
+                    <p className='mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-[#526174]'>
+                      {product.description ||
+                        'Contact us for product specifications and export details.'}
+                    </p>
                   </div>
 
-                  <Link
-                    href={`/products/${product._id}`}
-                    className='rounded-xl bg-blue-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-900'
-                  >
-                    View Details
-                  </Link>
+                  {/* Product Specifications */}
+                  <div className='mt-5 grid grid-cols-2 gap-4 rounded-xl border border-[#DCE3EC] bg-[#F3F6FA] p-4'>
+                    <div>
+                      <p className='text-xs text-[#64748B]'>Minimum Order</p>
+
+                      <p className='mt-1 text-sm font-bold text-[#0B1F3A]'>
+                        {product.minOrderQuantity
+                          ? `${product.minOrderQuantity} ${product.unit || 'Units'}`
+                          : 'Contact for MOQ'}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className='text-xs text-[#64748B]'>Product Origin</p>
+
+                      <p className='mt-1 text-sm font-bold text-[#0B1F3A]'>
+                        {product.sourcingLocation || 'Bangladesh'}
+                      </p>
+                    </div>
+
+                    <div className='col-span-2 border-t border-[#DCE3EC] pt-3'>
+                      <p className='text-xs text-[#64748B]'>Export Price</p>
+
+                      <p className='mt-1 text-sm font-bold text-[#B18420]'>
+                        Request for Price
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className='mt-auto grid grid-cols-2 gap-3 pt-5'>
+                    <Link
+                      href={`/products/${productId}`}
+                      className='flex items-center justify-center rounded-xl border border-[#0B1F3A] px-3 py-2.5 text-center text-sm font-semibold text-[#0B1F3A] transition hover:bg-[#F3F6FA]'
+                    >
+                      View Details
+                    </Link>
+
+                    <Link
+                      href={quoteHref}
+                      className='flex items-center justify-center rounded-xl bg-[#D4A63C] px-3 py-2.5 text-center text-sm font-bold text-[#0B1F3A] transition hover:bg-[#E5BC62]'
+                    >
+                      Request a Quote
+                    </Link>
+                  </div>
                 </div>
               </article>
             )
           })}
         </div>
       )}
+
+      {/* Bottom Information */}
+      <section className='rounded-2xl border border-[#D4A63C]/30 bg-[#0B1F3A] px-6 py-10 text-center sm:px-10'>
+        <h2 className='text-2xl font-bold text-white'>
+          Looking for a Specific Product?
+        </h2>
+
+        <p className='mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#DCE3EC]'>
+          Tell us your product requirements, quantity and destination country.
+          Our team will assist you with a customized export quotation.
+        </p>
+
+        <Link
+          href='/request-quote'
+          className='mt-6 inline-flex rounded-xl bg-[#D4A63C] px-6 py-3 text-sm font-bold text-[#0B1F3A] transition hover:bg-[#E5BC62]'
+        >
+          Submit Your Inquiry
+        </Link>
+      </section>
     </main>
   )
 }
-
-// import React from 'react'
-// import ProductsGrid from '@/components/products/ProductsGrid'
-
-// const SharedProductsCardsPage = async () => {
-//   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
-
-//   let products = []
-//   try {
-//     const res = await fetch(`${baseUrl}/api/products`, {
-//       cache: 'no-store',
-//     })
-//     if (res.ok) {
-//       const data = await res.json()
-//       products = Array.isArray(data) ? data : []
-//     }
-//   } catch (error) {
-//     console.error('Failed to load products:', error)
-//   }
-
-//   return (
-//     <div className='space-y-6 p-4 sm:p-6'>
-//       <div>
-//         <h1 className='text-2xl font-bold text-gray-900'>Exporter Products</h1>
-//         <p className='mt-1 text-sm text-gray-500'>
-//           Browse available products and click View Details for full
-//           specifications
-//         </p>
-
-//         <ProductsGrid products={products} />
-//       </div>
-//     </div>
-//   )
-// }
-
-// export default SharedProductsCardsPage

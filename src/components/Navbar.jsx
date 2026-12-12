@@ -1,5 +1,5 @@
 'use client'
-
+import Image from 'next/image'
 import { useState } from 'react'
 import Link from 'next/link'
 import {
@@ -61,28 +61,21 @@ export default function Navbar() {
   }
 
   return (
-    <header className='sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm'>
+    <header className='sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
       <nav className='mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
-        <Link
-          href='/'
-          onClick={closeMenu}
-          className='flex shrink-0 items-center gap-2'
-        >
-          <div className='flex h-11 w-11 items-center justify-center rounded-lg bg-blue-800 text-white'>
-            <Globe className='h-7 w-7' />
-          </div>
 
-          <div>
-            <h1 className='text-xl font-extrabold tracking-tight text-gray-900'>
-              Abdus <span className='text-blue-700'>ImpeX</span>
-            </h1>
-            <p className='text-[9px] font-semibold tracking-[2px] text-gray-500 uppercase'>
-              Import &amp; Export
-            </p>
-          </div>
+        <Link href='/' className='flex items-center'>
+          <Image
+            src='/images/abdus-impex-logo.png'
+            alt='Abdus ImpeX'
+            width={220}
+            height={70}
+            priority
+            sizes='(max-width: 640px) 150px, (max-width: 1024px) 180px, 220px'
+            className='h-auto w-full max-w-[150px] object-contain sm:max-w-[180px] lg:max-w-[220px]'
+          />
         </Link>
-
         {/* Desktop Navigation */}
         <div className='hidden items-center gap-8 lg:flex'>
           {navLinks.map((link) =>
@@ -90,7 +83,7 @@ export default function Navbar() {
               <div key={link.label} className='group relative py-6'>
                 <Link
                   href={link.href}
-                  className='inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 transition-colors hover:text-blue-700'
+                  className='inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 transition-colors hover:text-[#0B1F3A]'
                 >
                   {link.label}
                   <ChevronDown className='h-4 w-4 transition-transform duration-200 group-hover:rotate-180' />
@@ -102,7 +95,7 @@ export default function Navbar() {
                     <Link
                       key={sub.name}
                       href={sub.href}
-                      className='block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-700'
+                      className='block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-[#F3F6FA] hover:text-[#0B1F3A]'
                     >
                       {sub.name}
                     </Link>
@@ -113,7 +106,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className='text-sm font-semibold text-gray-700 transition-colors hover:text-blue-700'
+                className='text-sm font-semibold text-gray-700 transition-colors hover:text-[#0B1F3A]'
               >
                 {link.label}
               </Link>
@@ -152,7 +145,7 @@ export default function Navbar() {
               {dashboardLink[user?.role] && (
                 <Link
                   href={dashboardLink[user.role]}
-                  className='flex items-center gap-2 text-sm font-semibold text-gray-700 transition hover:text-blue-700'
+                  className='flex items-center gap-2 text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A]'
                 >
                   <Person className='h-4 w-4' />
                   Dashboard
@@ -162,7 +155,7 @@ export default function Navbar() {
           ) : (
             <Link
               href='/auth/login'
-              className='flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-blue-700'
+              className='flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
             >
               <Person className='h-4 w-4' />
               Sign In
@@ -171,7 +164,7 @@ export default function Navbar() {
 
           <Link
             href='/request-quote'
-            className='inline-flex shrink-0 items-center gap-2 rounded-md bg-blue-800 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-blue-900'
+            className='inline-flex shrink-0 items-center gap-2 rounded-md bg-[#D4A63C] px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-[#35BC62]'
           >
             Request a Quote
             <ArrowRight className='h-4 w-4' />
@@ -195,7 +188,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className='flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-gray-200 text-gray-800 transition hover:bg-gray-100'
+            className='flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
           >
             {isOpen ? (
               <Xmark className='h-6 w-6' />
@@ -217,7 +210,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={closeMenu}
-                      className='text-sm font-semibold text-gray-700 transition hover:text-blue-700'
+                      className='text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A]'
                     >
                       {link.label}
                     </Link>
@@ -226,7 +219,7 @@ export default function Navbar() {
                       onClick={() => setMobileProductsOpen((prev) => !prev)}
                       aria-label='Toggle product categories'
                       aria-expanded={mobileProductsOpen}
-                      className='rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-blue-700'
+                      className='rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-[#0B1F3A]'
                     >
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-200 ${
@@ -240,12 +233,12 @@ export default function Navbar() {
                     <div className='mb-3 ml-3 flex flex-col space-y-1 border-l-2 border-blue-100 pl-3'>
                       {link.submenus.map((sub) => (
                         <Link
-                          key={sub.label}
+                          key={sub.name}
                           href={sub.href}
                           onClick={closeMenu}
-                          className='rounded-md py-2 text-sm font-medium text-gray-600 transition hover:text-blue-700'
+                          className='rounded-md py-2 text-sm font-medium text-gray-600 transition hover:text-[#0B1F3A]'
                         >
-                          {sub.label}
+                          {sub.name}
                         </Link>
                       ))}
                     </div>
@@ -256,7 +249,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={closeMenu}
-                  className='border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 transition hover:text-blue-700'
+                  className='border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A]'
                 >
                   {link.label}
                 </Link>
@@ -276,7 +269,7 @@ export default function Navbar() {
                   <Link
                     href={dashboardLink[user.role]}
                     onClick={closeMenu}
-                    className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-blue-700'
+                    className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-[#0B1F3A]'
                   >
                     <Person className='h-4 w-4' />
                     Dashboard
@@ -297,7 +290,7 @@ export default function Navbar() {
                 <Link
                   href='/auth/login'
                   onClick={closeMenu}
-                  className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-blue-700'
+                  className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-[#0B1F3A]'
                 >
                   <Person className='h-4 w-4' />
                   Sign In
@@ -305,7 +298,7 @@ export default function Navbar() {
                 <Link
                   href='/auth/signup'
                   onClick={closeMenu}
-                  className='border-b border-gray-100 py-3 text-sm font-semibold text-blue-700'
+                  className='border-b border-gray-100 py-3 text-sm font-semibold text-[#0B1F3A]'
                 >
                   Create Importer Account
                 </Link>
@@ -315,7 +308,7 @@ export default function Navbar() {
             <Link
               href='/request-quote'
               onClick={closeMenu}
-              className='mt-3 inline-flex items-center justify-center gap-2 rounded-md bg-blue-800 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-900'
+              className='mt-3 inline-flex items-center justify-center gap-2 rounded-md bg-[#D4A63C] px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#35BC62]'
             >
               Request a Quote
               <ArrowRight className='h-4 w-4' />

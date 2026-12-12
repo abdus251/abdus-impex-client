@@ -9,17 +9,52 @@ import {
   WhyChooseUs,
 } from '@/components/HomeSections'
 
-export default function Home() {
+async function getProducts() {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+
+  try {
+    const res = await fetch(`${baseUrl}/api/products`, {
+      cache: 'no-store',
+    })
+
+    if (!res.ok) {
+      console.error('Homepage Products API Error:', res.status)
+      return []
+    }
+
+    const data = await res.json()
+
+    return Array.isArray(data)
+      ? data
+      : Array.isArray(data.products)
+        ? data.products
+        : []
+  } catch (error) {
+    console.error('Homepage products fetch failed:', error)
+    return []
+  }
+}
+
+export default async function Home() {
+  const products = await getProducts()
+
   return (
-    <div className='flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black'>
+    <div className='w-full'>
       <main className='w-full min-h-screen bg-white'>
         <Hero />
+
         <ProductCategories />
+
+        <FeaturedProducts products={products} />
+
         <About />
+
         <Services />
-        <FeaturedProducts />
+
         <WhyChooseUs />
+
         <GlobalMarket />
+
         <RequestQuote />
       </main>
     </div>

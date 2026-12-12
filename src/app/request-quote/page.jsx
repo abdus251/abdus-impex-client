@@ -13,6 +13,7 @@ const INITIAL_QUOTE_FORM = {
   destinationPort: '',
   category: 'agriculture',
   productName: '',
+  productId: '',
   quantity: '',
   unit: 'MT',
   incoterms: 'FOB Chittagong',
@@ -36,6 +37,7 @@ function RequestQuoteContent() {
   useEffect(() => {
     const categoryParam = (searchParams.get('category') || '').toLowerCase()
     const productParam = searchParams.get('product') || ''
+    const productIdParam = searchParams.get('productId') || ''
 
     setFormData((prev) => ({
       ...prev,
@@ -45,6 +47,7 @@ function RequestQuoteContent() {
         ? categoryParam
         : prev.category,
       productName: productParam || prev.productName,
+      productId: productIdParam || prev.productId || '',
     }))
   }, [searchParams])
 
@@ -100,6 +103,7 @@ function RequestQuoteContent() {
       destinationPort: formData.destinationPort?.trim() || '',
       category: formData.category?.trim() || 'agriculture',
       productName: formData.productName?.trim() || '',
+      productId: formData.productId || null,
       quantity: formData.quantity ? Number(formData.quantity) : 0,
       unit: formData.unit || 'MT',
       incoterms: formData.incoterms || 'FOB Chittagong',
@@ -119,19 +123,23 @@ function RequestQuoteContent() {
       })
 
       const result = await res.json().catch(() => ({}))
+
       if (!res.ok) {
         throw new Error(result.error || 'Failed to submit quote request')
       }
 
       const savedRecord = result._id ? result : { ...payload, _id: result.id }
       setSubmittedQuote(savedRecord)
+
       triggerToast(
         'success',
         'Quote request submitted! Our export team will respond shortly.',
       )
+
       setFormData(INITIAL_QUOTE_FORM)
     } catch (error) {
       console.error('Quote submit error:', error)
+
       triggerToast(
         'error',
         error.message || 'Could not submit quote request. Please try again.',
@@ -156,6 +164,7 @@ function RequestQuoteContent() {
             {toast.type === 'success' ? '✓ ' : '✕ '}
             {toast.message}
           </span>
+
           <button
             type='button'
             onClick={() => setToast(null)}
@@ -167,14 +176,16 @@ function RequestQuoteContent() {
       )}
 
       {/* Header Banner */}
-      <section className='rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10'>
-        <span className='inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold tracking-wide text-blue-700 uppercase'>
+      <section className='rounded-2xl border border-[#DCE3EC] bg-white p-6 shadow-sm sm:p-10'>
+        <span className='inline-block rounded-full bg-[#FDF6E5] px-3 py-1 text-xs font-semibold tracking-wide text-[#B18420] uppercase'>
           Request for Quotation (RFQ)
         </span>
-        <h1 className='mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl'>
+
+        <h1 className='mt-3 text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl'>
           Request a Custom Export Quote
         </h1>
-        <p className='mt-2 max-w-3xl text-sm leading-relaxed text-gray-600 sm:text-base'>
+
+        <p className='mt-2 max-w-3xl text-sm leading-relaxed text-[#526174] sm:text-base'>
           Share your product specifications, order volume, packaging needs, and
           destination port for competitive pricing on Bangladeshi Garments,
           Jute, Agriculture, and Dry Fruits shipments.
@@ -183,13 +194,14 @@ function RequestQuoteContent() {
 
       <div className='grid grid-cols-1 gap-8 lg:grid-cols-12'>
         {/* Left Column: RFQ Form */}
-        <section className='rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8'>
+        <section className='rounded-2xl border border-[#DCE3EC] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8'>
           {submittedQuote && (
             <div className='mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900'>
               <p className='font-bold'>
                 Quote Request Received for &ldquo;
                 {submittedQuote.productName || submittedQuote.category}&rdquo;
               </p>
+
               <p className='mt-1 text-emerald-800'>
                 Quantity: <strong>{submittedQuote.quantity}</strong>{' '}
                 {submittedQuote.unit} &bull; Incoterms:{' '}
@@ -201,14 +213,15 @@ function RequestQuoteContent() {
           <form onSubmit={handleSubmit} className='space-y-6'>
             {/* Buyer Information */}
             <div>
-              <h2 className='border-b border-gray-100 pb-2 text-base font-bold text-gray-900'>
+              <h2 className='border-b border-[#DCE3EC] pb-2 text-base font-bold text-[#0B1F3A]'>
                 1. Importer / Buyer Details
               </h2>
+
               <div className='mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2'>
                 <div>
                   <label
                     htmlFor='fullName'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Full Name *
                   </label>
@@ -219,15 +232,15 @@ function RequestQuoteContent() {
                     required
                     value={formData.fullName}
                     onChange={handleChange}
-                    placeholder='e.g., Tariq Rahman'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    placeholder='e.g., Mushfiq Rahman'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor='companyName'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Company / Organization *
                   </label>
@@ -239,14 +252,14 @@ function RequestQuoteContent() {
                     value={formData.companyName}
                     onChange={handleChange}
                     placeholder='e.g., Crescent Global Imports'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor='email'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Business Email *
                   </label>
@@ -258,14 +271,14 @@ function RequestQuoteContent() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder='buyer@company.com'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor='phone'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Phone / WhatsApp *
                   </label>
@@ -277,14 +290,14 @@ function RequestQuoteContent() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder='+971 50 XXX XXXX'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor='country'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Destination Country *
                   </label>
@@ -296,14 +309,14 @@ function RequestQuoteContent() {
                     value={formData.country}
                     onChange={handleChange}
                     placeholder='e.g., UAE, Germany, Malaysia'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor='destinationPort'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Destination Port / City
                   </label>
@@ -314,7 +327,7 @@ function RequestQuoteContent() {
                     value={formData.destinationPort}
                     onChange={handleChange}
                     placeholder='e.g., Jebel Ali, Hamburg, Port Klang'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
               </div>
@@ -322,7 +335,7 @@ function RequestQuoteContent() {
 
             {/* Product & Order Specifications */}
             <div>
-              <h2 className='border-b border-gray-100 pb-2 text-base font-bold text-gray-900'>
+              <h2 className='border-b border-[#DCE3EC] pb-2 text-base font-bold text-[#0B1F3A]'>
                 2. Commodity &amp; Order Requirements
               </h2>
 
@@ -330,7 +343,7 @@ function RequestQuoteContent() {
                 <div>
                   <label
                     htmlFor='category'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Product Category
                   </label>
@@ -339,7 +352,7 @@ function RequestQuoteContent() {
                     name='category'
                     value={formData.category}
                     onChange={handleChange}
-                    className='w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] bg-white px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   >
                     <option value='garments'>Garments Item</option>
                     <option value='jute'>Jute Item</option>
@@ -351,7 +364,7 @@ function RequestQuoteContent() {
                 <div>
                   <label
                     htmlFor='productName'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Product Name / Item *
                   </label>
@@ -363,7 +376,7 @@ function RequestQuoteContent() {
                     value={formData.productName}
                     onChange={handleChange}
                     placeholder='e.g., Raw Peanuts, Jute Hessian Bags, Knit Polo'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
               </div>
@@ -372,7 +385,7 @@ function RequestQuoteContent() {
                 <div>
                   <label
                     htmlFor='quantity'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Order Quantity *
                   </label>
@@ -386,14 +399,14 @@ function RequestQuoteContent() {
                     value={formData.quantity}
                     onChange={handleChange}
                     placeholder='20'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor='unit'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Unit
                   </label>
@@ -402,7 +415,7 @@ function RequestQuoteContent() {
                     name='unit'
                     value={formData.unit}
                     onChange={handleChange}
-                    className='w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] bg-white px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   >
                     <option value='MT'>Metric Ton (MT)</option>
                     <option value='KG'>Kilogram (KG)</option>
@@ -413,7 +426,7 @@ function RequestQuoteContent() {
                 <div>
                   <label
                     htmlFor='incoterms'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Preferred Incoterms
                   </label>
@@ -422,7 +435,7 @@ function RequestQuoteContent() {
                     name='incoterms'
                     value={formData.incoterms}
                     onChange={handleChange}
-                    className='w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] bg-white px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   >
                     <option value='FOB Chittagong'>FOB Chittagong</option>
                     <option value='CIF'>CIF</option>
@@ -434,7 +447,7 @@ function RequestQuoteContent() {
                 <div>
                   <label
                     htmlFor='targetPricePerUnit'
-                    className='mb-1 block text-sm font-semibold text-gray-700'
+                    className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                   >
                     Target Price (USD)
                   </label>
@@ -446,7 +459,7 @@ function RequestQuoteContent() {
                     value={formData.targetPricePerUnit}
                     onChange={handleChange}
                     placeholder='Optional'
-                    className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                    className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                   />
                 </div>
               </div>
@@ -454,7 +467,7 @@ function RequestQuoteContent() {
               <div className='mt-4'>
                 <label
                   htmlFor='packagingSpecs'
-                  className='mb-1 block text-sm font-semibold text-gray-700'
+                  className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                 >
                   Packaging &amp; Quality Requirements
                 </label>
@@ -465,14 +478,14 @@ function RequestQuoteContent() {
                   value={formData.packagingSpecs}
                   onChange={handleChange}
                   placeholder='e.g., 50kg PP bags, vacuum packs, export carton, moisture < 8%'
-                  className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                  className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                 />
               </div>
 
               <div className='mt-4'>
                 <label
                   htmlFor='notes'
-                  className='mb-1 block text-sm font-semibold text-gray-700'
+                  className='mb-1 block text-sm font-semibold text-[#0B1F3A]'
                 >
                   Additional Notes / Delivery Timeline
                 </label>
@@ -483,16 +496,17 @@ function RequestQuoteContent() {
                   value={formData.notes}
                   onChange={handleChange}
                   placeholder='Share expected shipment window, lab/inspection certificates needed, or sample requests...'
-                  className='w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100'
+                  className='w-full rounded-lg border border-[#DCE3EC] px-3.5 py-2.5 text-sm text-[#0B1F3A] outline-none placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20'
                 />
               </div>
             </div>
 
+            {/* Submit and WhatsApp */}
             <div className='flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between'>
               <button
                 type='submit'
                 disabled={submitting}
-                className='inline-flex items-center justify-center rounded-xl bg-blue-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:opacity-50'
+                className='inline-flex items-center justify-center rounded-xl bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#16375F] disabled:opacity-50'
               >
                 {submitting
                   ? 'Submitting Quote Request...'
@@ -511,23 +525,26 @@ function RequestQuoteContent() {
           </form>
         </section>
 
-        {/* Right Column: Direct Trade Desk & Catalog Shortcut */}
+        {/* Right Column */}
         <aside className='space-y-6 lg:col-span-4'>
-          <div className='rounded-2xl border border-gray-200 bg-white p-6 shadow-sm'>
-            <h2 className='text-lg font-bold text-gray-900'>
+          {/* Direct Sourcing Desk */}
+          <div className='rounded-2xl border border-[#DCE3EC] bg-white p-6 shadow-sm'>
+            <h2 className='text-lg font-bold text-[#0B1F3A]'>
               Direct Sourcing Desk
             </h2>
-            <p className='mt-1 text-sm text-gray-600'>
+
+            <p className='mt-1 text-sm text-[#64748B]'>
               Need urgent pricing or sample coordination? Reach us directly:
             </p>
 
             <div className='mt-5 flex flex-col gap-2.5'>
               <a
                 href={`tel:${PHONE_RAW}`}
-                className='flex items-center justify-center rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900'
+                className='flex items-center justify-center rounded-xl bg-[#0B1F3A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#16375F]'
               >
                 📞 Call {PHONE_RAW}
               </a>
+
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target='_blank'
@@ -536,6 +553,7 @@ function RequestQuoteContent() {
               >
                 💬 Chat on WhatsApp
               </a>
+
               <a
                 href={`https://m.me/${MESSENGER_USERNAME}`}
                 target='_blank'
@@ -546,36 +564,40 @@ function RequestQuoteContent() {
               </a>
             </div>
 
-            <dl className='mt-6 space-y-3 border-t border-gray-100 pt-4 text-sm'>
+            <dl className='mt-6 space-y-3 border-t border-[#DCE3EC] pt-4 text-sm'>
               <div>
-                <dt className='text-xs font-semibold text-gray-500 uppercase'>
+                <dt className='text-xs font-semibold text-[#64748B] uppercase'>
                   Hubs
                 </dt>
-                <dd className='font-medium text-gray-900'>
+                <dd className='font-medium text-[#0B1F3A]'>
                   Kalabag, Bandar-1410, Narayanganj, Bangladesh
                 </dd>
               </div>
+
               <div>
-                <dt className='text-xs font-semibold text-gray-500 uppercase'>
+                <dt className='text-xs font-semibold text-[#64748B] uppercase'>
                   Response Time
                 </dt>
-                <dd className='text-gray-700'>
+                <dd className='text-[#526174]'>
                   Within 24 business hours (BST, UTC+6)
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className='rounded-2xl border border-gray-200 bg-gray-50 p-6'>
-            <h3 className='text-base font-bold text-gray-900'>
+          {/* Product Catalog */}
+          <div className='rounded-2xl border border-[#DCE3EC] bg-[#F3F6FA] p-6'>
+            <h3 className='text-base font-bold text-[#0B1F3A]'>
               Explore Catalog First
             </h3>
-            <p className='mt-1 text-sm text-gray-600'>
+
+            <p className='mt-1 text-sm text-[#64748B]'>
               Check listed commodities and MOQs across our export categories.
             </p>
+
             <Link
               href='/products'
-              className='mt-4 inline-block rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 ring-1 ring-gray-200 transition hover:bg-blue-50'
+              className='mt-4 inline-block rounded-xl border border-[#DCE3EC] bg-white px-4 py-2.5 text-sm font-semibold text-[#B18420] transition hover:border-[#D4A63C] hover:bg-[#FDF6E5]'
             >
               Browse All Products →
             </Link>
@@ -590,7 +612,7 @@ export default function RequestQuotePage() {
   return (
     <Suspense
       fallback={
-        <div className='mx-auto max-w-7xl px-4 py-12 text-sm text-gray-500'>
+        <div className='mx-auto max-w-7xl px-4 py-12 text-sm text-[#64748B]'>
           Loading quote form...
         </div>
       }

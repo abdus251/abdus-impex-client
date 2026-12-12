@@ -24,7 +24,7 @@ export default async function ExporterDashboardHomePage() {
     redirect('/')
   }
 
-  // 4. Fetch products after authorization
+  // Fetch products after authorization
   const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 
   let products = []
@@ -43,20 +43,29 @@ export default async function ExporterDashboardHomePage() {
   }
 
   return (
-    <div className='space-y-8 p-4 sm:p-6'>
-      <div>
-        <h1 className='text-2xl font-bold text-gray-900'>Exporter Dashboard</h1>
+    <div className='space-y-8 bg-[#F3F6FA] p-4 sm:p-6'>
+      {/* Page Heading */}
+      <div className='border-b border-[#DCE3EC] pb-5'>
+        <h1 className='text-2xl font-bold text-[#0B1F3A]'>
+          Exporter Dashboard
+        </h1>
 
-        <h2 className='mt-1 text-lg font-semibold text-blue-700'>
+        <h2 className='mt-2 text-lg font-semibold text-[#B18420]'>
           Manage All Products
         </h2>
 
-        <p className='mt-1 text-sm text-gray-500'>
+        <p className='mt-1 text-sm text-[#64748B]'>
           View, update and manage your existing products
         </p>
       </div>
+
+      {/* Dashboard Statistics */}
       <DashboardStats />
+
+      {/* Products Management */}
       <ProductsTable initialProducts={products} />
+
+      {/* Quotes Management */}
       <QuotesManager />
     </div>
   )

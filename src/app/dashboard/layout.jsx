@@ -1,11 +1,30 @@
-import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar'
 import React from 'react'
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { auth } from '@/lib/auth'
+import { DashboardSidebar } from '@/components/dashboard/DashboardSidebar'
 
-export default function DashboardLayout({ children }) {
+export const dynamic = 'force-dynamic'
+
+export default async function DashboardLayout({ children }) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+
+  if (!session?.user) {
+    redirect('/auth/login')
+  }
+
+  const role = session.user.role
+
+  if (!['admin', 'exporter', 'importer'].includes(role)) {
+    redirect('/')
+  }
+
   return (
     <div className='flex min-h-screen'>
-      <DashboardSidebar />
-      <div className='flex-1'>{children}</div>
+      <DashboardSidebar role={role} />
+      <div className='min-w-0 flex-1'>{children}</div>
     </div>
   )
 }

@@ -21,6 +21,7 @@ import { motion } from 'motion/react'
 import Link from 'next/link'
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
+import FeaturedProductsCarousel from './product/FeaturedProductsCarousel'
 // 1. HERO SECTION
 export function Hero() {
   return (
@@ -105,6 +106,7 @@ export function ProductCategories() {
         'https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
       icon: Leaf,
       items: ['Peanuts', 'Grains', 'Dried Fruits', 'Other Agro Products'],
+      href: '/products?category=agriculture',
     },
     {
       title: 'Textile Products',
@@ -114,6 +116,7 @@ export function ProductCategories() {
         'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=900',
       icon: Factory,
       items: ['Cotton Fabrics', 'Garments', 'Textile Materials', 'Yarn'],
+      href: '/products?category=garments',
     },
   ]
 
@@ -124,21 +127,24 @@ export function ProductCategories() {
           <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
             What We Offer
           </p>
+
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
             Our Product Categories
           </h2>
+
           <p className='text-gray-500 mt-4'>
             Quality-focused sourcing across key industries.
           </p>
         </div>
 
         <div className='grid md:grid-cols-2 gap-8'>
-          {categories.map((item, index) => {
+          {categories.map((item) => {
             const Icon = item.icon
+
             return (
               <div
-                key={index}
-                className='group rounded-2xl overflow-hidden shadow-lg'
+                key={item.title}
+                className='group rounded-2xl overflow-hidden shadow-lg border border-gray-100'
               >
                 <div className='h-72 overflow-hidden'>
                   <img
@@ -151,6 +157,7 @@ export function ProductCategories() {
                 <div className='p-8'>
                   <div className='flex items-center gap-3'>
                     <Icon className='text-green-600' size={28} />
+
                     <h3 className='text-2xl font-bold text-slate-900'>
                       {item.title}
                     </h3>
@@ -164,18 +171,21 @@ export function ProductCategories() {
                         key={product}
                         className='flex items-center gap-2 text-sm text-slate-700'
                       >
-                        <CheckCircle2 size={16} className='text-green-600' />
+                        <CheckCircle2
+                          size={16}
+                          className='text-green-600 shrink-0'
+                        />
                         {product}
                       </li>
                     ))}
                   </ul>
 
-                  <a
-                    href='#products'
-                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7'
+                  <Link
+                    href={item.href}
+                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900'
                   >
                     Explore Category <ArrowRight size={18} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             )
@@ -319,38 +329,8 @@ export function Services() {
 }
 
 // 5. FEATURED PRODUCTS
-export function FeaturedProducts() {
-  const products = [
-    {
-      slug: 'raw-peanuts',
-      name: 'Raw Peanuts',
-      category: 'Agriculture',
-      image:
-        'https://images.unsplash.com/photo-1724058663142-e6e1a5e89f2d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-    },
-    {
-      slug: 'grains-pulses',
-      name: 'Grains & Pulses',
-      category: 'Agriculture',
-      image:
-        'https://plus.unsplash.com/premium_photo-1726750862897-4b75116bca34?q=80&w=1167&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-    },
-
-    {
-      name: 'Garments Jute',
-      slug: 'garments-jute',
-      category: 'Textile',
-      image:
-        'https://plus.unsplash.com/premium_photo-1713586579530-a011410664f0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-    },
-    {
-      slug: 'garment-products',
-      name: 'Garment Products',
-      category: 'Textile',
-      image:
-        'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=700',
-    },
-  ]
+export function FeaturedProducts({ products = [] }) {
+  const safeProducts = Array.isArray(products) ? products : []
 
   return (
     <section id='products' className='py-24 bg-slate-50'>
@@ -360,47 +340,47 @@ export function FeaturedProducts() {
             <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
               Our Catalogue
             </p>
+
             <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
               Featured Products
             </h2>
+
+            <p className='text-gray-500 mt-4'>
+              Explore our available products and sourcing opportunities.
+            </p>
           </div>
-          <a
-            href='#quote'
-            className='text-green-700 font-semibold flex items-center gap-2'
+
+          <Link
+            href='/products'
+            className='text-green-700 font-semibold flex items-center gap-2 hover:text-green-900'
           >
-            Request Product Details <ArrowRight size={18} />
-          </a>
+            View All Products <ArrowRight size={18} />
+          </Link>
         </div>
 
-        <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-7'>
-          {products.map((product) => (
-            <div
-              key={product.name}
-              className='bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition'
-            >
-              <div className='h-64 overflow-hidden'>
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className='w-full h-full object-cover hover:scale-105 transition duration-500'
-                />
-              </div>
-              <div className='p-6'>
-                <span className='text-green-700 text-xs font-bold uppercase tracking-wider'>
-                  {product.category}
-                </span>
-                <h3 className='text-xl font-bold text-slate-900 mt-2'>
-                  {product.name}
-                </h3>
-                <Link
-                  href={`/products/${product.slug}`}
-                  className='text-sm font-semibold text-slate-700 inline-flex items-center gap-2 mt-5'
-                >
-                  View Product Details <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          ))}
+        {safeProducts.length > 0 ? (
+          <FeaturedProductsCarousel products={safeProducts} />
+        ) : (
+          <div className='rounded-2xl border border-gray-200 bg-white p-12 text-center'>
+            <Package size={40} className='mx-auto text-gray-400' />
+
+            <h3 className='text-lg font-bold text-slate-900 mt-4'>
+              Products Coming Soon
+            </h3>
+
+            <p className='text-gray-500 mt-2'>
+              Our product catalogue is being updated.
+            </p>
+          </div>
+        )}
+
+        <div className='text-center mt-10'>
+          <Link
+            href='/products'
+            className='inline-flex items-center gap-2 rounded-lg bg-green-700 px-7 py-3 text-white font-semibold hover:bg-green-800 transition'
+          >
+            Explore Full Catalogue <ArrowRight size={18} />
+          </Link>
         </div>
       </div>
     </section>

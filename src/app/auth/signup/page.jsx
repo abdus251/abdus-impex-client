@@ -15,6 +15,7 @@ export default function SignUpPage() {
     email: '',
     password: '',
   })
+
   const [role, setRole] = useState('Buyer/Importer')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -48,7 +49,6 @@ export default function SignUpPage() {
       return
     }
 
-    // const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     if (!emailPattern.test(email)) {
@@ -68,7 +68,7 @@ export default function SignUpPage() {
         name,
         email,
         password,
-        role, // Include the selected role in the signup request
+        role,
       })
 
       if (error) {
@@ -101,21 +101,21 @@ export default function SignUpPage() {
   }
 
   return (
-    <main className='flex min-h-[calc(100vh-80px)] items-center justify-center bg-slate-50 px-4 py-12'>
+    <main className='flex min-h-[calc(100vh-80px)] items-center justify-center bg-[#F3F6FA] px-4 py-12'>
       <div className='w-full max-w-md'>
         {/* Signup Card */}
-        <div className='rounded-2xl border border-gray-200 bg-white p-6 shadow-lg sm:p-8'>
+        <div className='rounded-2xl border border-[#DCE3EC] bg-white p-6 shadow-lg sm:p-8'>
           {/* Heading */}
           <div className='mb-8 text-center'>
-            <div className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-800 text-2xl font-bold text-white'>
+            <div className='mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#0B1F3A] text-2xl font-bold text-[#D4A63C]'>
               A
             </div>
 
-            <h1 className='text-2xl font-bold tracking-tight text-gray-900'>
+            <h1 className='text-2xl font-bold tracking-tight text-[#0B1F3A]'>
               Create Your Account
             </h1>
 
-            <p className='mt-2 text-sm text-gray-500'>
+            <p className='mt-2 text-sm text-[#64748B]'>
               Join Abdus ImpeX and connect with our export business.
             </p>
           </div>
@@ -146,10 +146,11 @@ export default function SignUpPage() {
             <div>
               <label
                 htmlFor='name'
-                className='mb-2 block text-sm font-semibold text-gray-700'
+                className='mb-2 block text-sm font-semibold text-[#0B1F3A]'
               >
                 Full Name
               </label>
+
               <input
                 id='name'
                 name='name'
@@ -159,7 +160,7 @@ export default function SignUpPage() {
                 value={formData.name}
                 onChange={handleChange}
                 disabled={loading}
-                className='w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100'
+                className='w-full rounded-lg border border-[#DCE3EC] px-4 py-3 text-sm text-[#0B1F3A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20 disabled:bg-[#F3F6FA]'
               />
             </div>
 
@@ -167,7 +168,7 @@ export default function SignUpPage() {
             <div>
               <label
                 htmlFor='email'
-                className='mb-2 block text-sm font-semibold text-gray-700'
+                className='mb-2 block text-sm font-semibold text-[#0B1F3A]'
               >
                 Email Address
               </label>
@@ -181,7 +182,7 @@ export default function SignUpPage() {
                 value={formData.email}
                 onChange={handleChange}
                 disabled={loading}
-                className='w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100'
+                className='w-full rounded-lg border border-[#DCE3EC] px-4 py-3 text-sm text-[#0B1F3A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20 disabled:bg-[#F3F6FA]'
               />
             </div>
 
@@ -189,7 +190,7 @@ export default function SignUpPage() {
             <div>
               <label
                 htmlFor='password'
-                className='mb-2 block text-sm font-semibold text-gray-700'
+                className='mb-2 block text-sm font-semibold text-[#0B1F3A]'
               >
                 Password
               </label>
@@ -204,14 +205,14 @@ export default function SignUpPage() {
                   value={formData.password}
                   onChange={handleChange}
                   disabled={loading}
-                  className='w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100'
+                  className='w-full rounded-lg border border-[#DCE3EC] px-4 py-3 pr-12 text-sm text-[#0B1F3A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#D4A63C] focus:ring-2 focus:ring-[#D4A63C]/20 disabled:bg-[#F3F6FA]'
                 />
 
                 <button
                   type='button'
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-blue-700'
+                  className='absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] transition hover:text-[#B18420]'
                 >
                   {showPassword ? (
                     <EyeSlash className='h-5 w-5' />
@@ -221,17 +222,21 @@ export default function SignUpPage() {
                 </button>
               </div>
 
-              <p className='mt-2 text-xs text-gray-500'>
+              <p className='mt-2 text-xs text-[#64748B]'>
                 Use at least 8 characters.
               </p>
             </div>
+
             {/* Role Selection */}
             <div className='flex flex-col gap-4'>
-              <Label>Role</Label>
+              <Label className='font-semibold text-[#0B1F3A]'>
+                Select Your Role
+              </Label>
+
               <RadioGroup
-                defaultValue='Buyer/Importer'
+                value={role}
                 name='role'
-                onChange={(value) => setRole(value)}
+                onChange={setRole}
                 orientation='horizontal'
               >
                 <Radio value='Buyer/Importer'>
@@ -241,16 +246,21 @@ export default function SignUpPage() {
                     </Radio.Control>
                     Buyer/Importer
                   </Radio.Content>
-                  <Description>Buyer/Importer</Description>
+                  <Description className='text-[#64748B]'>
+                    Buyer/Importer
+                  </Description>
                 </Radio>
+
                 <Radio value='Exporter/Manufacturer'>
                   <Radio.Content>
                     <Radio.Control>
                       <Radio.Indicator />
                     </Radio.Control>
-                    Pro
+                    Exporter/Manufacturer
                   </Radio.Content>
-                  <Description>Exporter/Manufacturer</Description>
+                  <Description className='text-[#64748B]'>
+                    Exporter/Manufacturer
+                  </Description>
                 </Radio>
               </RadioGroup>
             </div>
@@ -259,19 +269,19 @@ export default function SignUpPage() {
             <button
               type='submit'
               disabled={loading}
-              className='flex w-full items-center justify-center rounded-lg bg-blue-800 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
+              className='flex w-full items-center justify-center rounded-lg bg-[#0B1F3A] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#16375F] focus:outline-none focus:ring-2 focus:ring-[#D4A63C] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
             >
               {loading ? 'Creating Account...' : 'Create Account'}
             </button>
           </form>
 
           {/* Sign In Link */}
-          <div className='mt-7 border-t border-gray-100 pt-6 text-center'>
-            <p className='text-sm text-gray-600'>
+          <div className='mt-7 border-t border-[#DCE3EC] pt-6 text-center'>
+            <p className='text-sm text-[#526174]'>
               Already have an account?{' '}
               <Link
                 href='/auth/login'
-                className='font-semibold text-blue-700 transition hover:text-blue-900'
+                className='font-semibold text-[#B18420] transition hover:text-[#0B1F3A]'
               >
                 Sign In
               </Link>
@@ -283,7 +293,7 @@ export default function SignUpPage() {
         <div className='mt-6 text-center'>
           <Link
             href='/'
-            className='text-sm font-medium text-gray-500 transition hover:text-blue-700'
+            className='text-sm font-medium text-[#64748B] transition hover:text-[#B18420]'
           >
             ← Back to Home
           </Link>

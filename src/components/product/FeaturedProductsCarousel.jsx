@@ -10,16 +10,17 @@ function useVisibleCount() {
   useEffect(() => {
     const updateCount = () => {
       if (window.innerWidth >= 1024) {
-        setVisibleCount(3) // lg and up
+        setVisibleCount(3)
       } else if (window.innerWidth >= 768) {
-        setVisibleCount(2) // md
+        setVisibleCount(2)
       } else {
-        setVisibleCount(1) // sm / mobile
+        setVisibleCount(1)
       }
     }
 
     updateCount()
     window.addEventListener('resize', updateCount)
+
     return () => window.removeEventListener('resize', updateCount)
   }, [])
 
@@ -27,7 +28,9 @@ function useVisibleCount() {
 }
 
 export default function FeaturedProductsCarousel({ products = [] }) {
-  const items = products.slice(0, 6)
+  const safeProducts = Array.isArray(products) ? products : []
+  const items = safeProducts.slice(0, 6)
+
   const visibleCount = useVisibleCount()
   const [startIndex, setStartIndex] = useState(0)
 
@@ -39,9 +42,11 @@ export default function FeaturedProductsCarousel({ products = [] }) {
 
   useEffect(() => {
     if (items.length <= visibleCount) return
+
     const timer = setInterval(() => {
       setStartIndex((prev) => (prev + 1) % items.length)
     }, 4500)
+
     return () => clearInterval(timer)
   }, [items.length, visibleCount])
 
@@ -63,9 +68,8 @@ export default function FeaturedProductsCarousel({ products = [] }) {
   const activePage = Math.floor(startIndex / visibleCount) % totalPages
 
   return (
-    <section className='relative rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-xs backdrop-blur-xs sm:p-5'>
+    <section className='relative rounded-2xl border border-[#DCE3EC] bg-white p-4 shadow-sm sm:p-5'>
       <div className='relative'>
-        {/* Responsive Grid: 1 col (sm), 2 cols (md), 3 cols (lg) */}
         <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
           {visibleItems.map((product, idx) => {
             const imageSrc =
@@ -75,7 +79,7 @@ export default function FeaturedProductsCarousel({ products = [] }) {
             return (
               <div
                 key={product._id || idx}
-                className='group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100'
+                className='group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#DCE3EC] bg-[#F3F6FA]'
               >
                 <Link
                   href={`/products/${product._id}`}
@@ -84,21 +88,22 @@ export default function FeaturedProductsCarousel({ products = [] }) {
                   <img
                     src={imageSrc}
                     alt={product.title || 'Featured Product'}
+                    loading='lazy'
                     className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
                   />
                 </Link>
 
-                <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent' />
+                <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071B35]/90 via-[#071B35]/15 to-transparent' />
 
                 {product.category && (
-                  <span className='absolute top-3 left-3 rounded-full bg-blue-600/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white'>
+                  <span className='absolute top-3 left-3 rounded-full border border-[#D4A63C]/50 bg-[#0B1F3A]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#F5D98B]'>
                     {product.category}
                   </span>
                 )}
 
                 <Link
                   href={`/products/${product._id}`}
-                  className='absolute right-3 bottom-3 left-3 truncate text-sm font-semibold text-white hover:underline sm:text-base'
+                  className='absolute right-3 bottom-3 left-3 truncate text-sm font-semibold text-white transition-colors hover:text-[#F5D98B] sm:text-base'
                 >
                   {product.title || 'Featured Product'}
                 </Link>
@@ -107,22 +112,23 @@ export default function FeaturedProductsCarousel({ products = [] }) {
           })}
         </div>
 
-        {/* Prev / Next Arrows */}
+        {/* Navigation Arrows */}
         {items.length > visibleCount && (
           <>
             <button
               type='button'
               onClick={handlePrev}
               aria-label='Previous products'
-              className='absolute top-1/2 left-2.5 -translate-y-1/2 rounded-full border border-slate-200 bg-white/90 p-2 text-slate-800 shadow-xs transition hover:bg-white cursor-pointer'
+              className='absolute top-1/2 left-2.5 -translate-y-1/2 cursor-pointer rounded-full border border-[#DCE3EC] bg-white/95 p-2 text-[#0B1F3A] shadow-md transition hover:border-[#D4A63C] hover:bg-[#D4A63C] hover:text-[#0B1F3A]'
             >
               <ChevronLeft size={18} />
             </button>
+
             <button
               type='button'
               onClick={handleNext}
               aria-label='Next products'
-              className='absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full border border-slate-200 bg-white/90 p-2 text-slate-800 shadow-xs transition hover:bg-white cursor-pointer'
+              className='absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-full border border-[#DCE3EC] bg-white/95 p-2 text-[#0B1F3A] shadow-md transition hover:border-[#D4A63C] hover:bg-[#D4A63C] hover:text-[#0B1F3A]'
             >
               <ChevronRight size={18} />
             </button>
@@ -130,7 +136,7 @@ export default function FeaturedProductsCarousel({ products = [] }) {
         )}
       </div>
 
-      {/* Pagination Dots */}
+      {/* Pagination */}
       {totalPages > 1 && (
         <div className='mt-4 flex items-center justify-center gap-1.5'>
           {Array.from({ length: totalPages }).map((_, pageIdx) => (
@@ -139,10 +145,10 @@ export default function FeaturedProductsCarousel({ products = [] }) {
               type='button'
               aria-label={`Go to group ${pageIdx + 1}`}
               onClick={() => setStartIndex(pageIdx * visibleCount)}
-              className={`h-2.5 rounded-full transition-all cursor-pointer ${
+              className={`h-2.5 cursor-pointer rounded-full transition-all ${
                 pageIdx === activePage
-                  ? 'w-7 bg-blue-600'
-                  : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                  ? 'w-7 bg-[#D4A63C]'
+                  : 'w-2.5 bg-[#CBD5E1] hover:bg-[#0B1F3A]'
               }`}
             />
           ))}
