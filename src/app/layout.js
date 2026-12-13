@@ -60,6 +60,26 @@ export const metadata = {
   },
 }
 
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Abdus ImpeX',
+  url: 'https://www.abdusimpex.com',
+  description:
+    'Bangladesh-based import-export trading house specializing in agricultural products, garments, textiles, jute products, and global sourcing.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '82, Kalabag, Bandar',
+    addressLocality: 'Narayanganj',
+    addressCountry: 'BD',
+  },
+  sameAs: [
+    // আপনার তৈরি করা আসল প্রোফাইল লিংকগুলো এখানে রাখুন:
+    // 'https://www.facebook.com/abdusimpex',
+    // 'https://www.linkedin.com/company/abdusimpex',
+  ],
+}
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -70,6 +90,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className='min-h-full flex flex-col'>
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />
