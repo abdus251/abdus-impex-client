@@ -11,7 +11,7 @@ export default async function DashboardPage() {
 
   // Not logged in
   if (!session?.user) {
-    redirect('/auth/login')
+    redirect('/auth/signin')
   }
 
   const role = session.user.role

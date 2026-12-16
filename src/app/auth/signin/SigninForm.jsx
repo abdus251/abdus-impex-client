@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { Eye, EyeSlash } from '@gravity-ui/icons'
 import { authClient } from '@/lib/auth-client'
 
-export default function SigninPage({ redirectTo }) {
+export default function SigninForm({ redirectTo }) {
   const router = useRouter()
 
   const [formData, setFormData] = useState({
@@ -79,7 +79,11 @@ export default function SigninPage({ redirectTo }) {
       setShowPassword(false)
 
       setTimeout(() => {
-        router.push('/')
+        router.replace(
+          redirectTo?.startsWith('/') && !redirectTo.startsWith('//')
+            ? redirectTo
+            : '/',
+        )
         router.refresh()
       }, 1000)
     } catch (error) {

@@ -16,7 +16,7 @@ export default async function ExporterDashboardHomePage() {
 
   // Not logged in
   if (!session?.user) {
-    redirect('/auth/login')
+    redirect('/auth/signin')
   }
 
   // Admin and Exporter can access this page

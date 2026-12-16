@@ -13,7 +13,7 @@
 
 //   // Login required
 //   if (!session?.user) {
-//     redirect('/auth/login')
+//     redirect('/auth/signin')
 //   }
 
 //   // Only Admin and Exporter can access

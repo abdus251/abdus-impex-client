@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Eye, EyeSlash } from '@gravity-ui/icons'
 import { authClient } from '@/lib/auth-client'
-import { Description, Label, Radio, RadioGroup } from '@heroui/react'
 
 export default function SignupForm({ redirectTo }) {
   const router = useRouter()
@@ -16,7 +15,6 @@ export default function SignupForm({ redirectTo }) {
     password: '',
   })
 
-  const [role, setRole] = useState('Buyer/Importer')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -64,11 +62,10 @@ export default function SignupForm({ redirectTo }) {
     setLoading(true)
 
     try {
-      const { data, error } = await authClient.signUp.email({
+      const { error } = await authClient.signUp.email({
         name,
         email,
         password,
-        role,
       })
 
       if (error) {
@@ -89,7 +86,7 @@ export default function SignupForm({ redirectTo }) {
       })
 
       setTimeout(() => {
-        router.push('/auth/login')
+        router.push('/auth/signin')
       }, 1800)
     } catch (error) {
       setErrorMessage(
@@ -227,44 +224,6 @@ export default function SignupForm({ redirectTo }) {
               </p>
             </div>
 
-            {/* Role Selection */}
-            <div className='flex flex-col gap-4'>
-              <Label className='font-semibold text-[#0B1F3A]'>
-                Select Your Role
-              </Label>
-
-              <RadioGroup
-                value={role}
-                name='role'
-                onChange={setRole}
-                orientation='horizontal'
-              >
-                <Radio value='Buyer/Importer'>
-                  <Radio.Content>
-                    <Radio.Control>
-                      <Radio.Indicator />
-                    </Radio.Control>
-                    Buyer/Importer
-                  </Radio.Content>
-                  <Description className='text-[#64748B]'>
-                    Buyer/Importer
-                  </Description>
-                </Radio>
-
-                <Radio value='Exporter/Manufacturer'>
-                  <Radio.Content>
-                    <Radio.Control>
-                      <Radio.Indicator />
-                    </Radio.Control>
-                    Exporter/Manufacturer
-                  </Radio.Content>
-                  <Description className='text-[#64748B]'>
-                    Exporter/Manufacturer
-                  </Description>
-                </Radio>
-              </RadioGroup>
-            </div>
-
             {/* Submit */}
             <button
               type='submit'
@@ -280,7 +239,7 @@ export default function SignupForm({ redirectTo }) {
             <p className='text-sm text-[#526174]'>
               Already have an account?{' '}
               <Link
-                href='/auth/login'
+                href='/auth/signin'
                 className='font-semibold text-[#B18420] transition hover:text-[#0B1F3A]'
               >
                 Sign In

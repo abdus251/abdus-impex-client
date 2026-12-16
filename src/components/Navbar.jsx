@@ -154,7 +154,7 @@ export default function Navbar() {
             </>
           ) : (
             <Link
-              href='/auth/login'
+              href='/auth/signin'
               className='flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
             >
               <Person className='h-4 w-4' />
@@ -287,7 +287,7 @@ export default function Navbar() {
             ) : (
               <>
                 <Link
-                  href='/auth/login'
+                  href='/auth/signin'
                   onClick={closeMenu}
                   className='flex items-center gap-2 border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 hover:text-[#0B1F3A]'
                 >

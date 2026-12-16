@@ -34,7 +34,7 @@ export default async function AdminDashboard() {
   })
 
   if (!session?.user) {
-    redirect('/auth/login')
+    redirect('/auth/signin')
   }
 
   if (session.user.role !== 'admin') {

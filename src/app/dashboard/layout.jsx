@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }) {
   })
 
   if (!session?.user) {
-    redirect('/auth/login')
+    redirect('/auth/signin')
   }
 
   const role = session.user.role

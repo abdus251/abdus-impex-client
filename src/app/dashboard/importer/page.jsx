@@ -15,7 +15,7 @@ export default async function ImporterDashboard() {
 
   // Login check
   if (!session?.user) {
-    redirect('/auth/login')
+    redirect('/auth/signin')
   }
 
   // Only Importer can access
