@@ -233,7 +233,7 @@ export default function Footer() {
                   href='mailto:hello@yourdomain.com'
                   className='mt-1 block break-all text-sm text-slate-300 transition-colors hover:text-[#D4A63C]'
                 >
-                  hello@yourdomain.com
+                  info@abdusimpex.com
                 </a>
               </div>
             </li>
@@ -251,7 +251,7 @@ export default function Footer() {
                   href='tel:+8801000000000'
                   className='mt-1 block text-sm text-slate-300 transition-colors hover:text-[#D4A63C]'
                 >
-                  +880 1XXXXXXXXX
+                  +8801913475179
                 </a>
               </div>
             </li>

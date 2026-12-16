@@ -38,7 +38,7 @@ export function Hero() {
 
       <div className='relative max-w-7xl mx-auto px-6 py-28 w-full'>
         <div className='max-w-3xl'>
-          <span className='text-green-400 font-semibold uppercase tracking-[3px] text-sm'>
+          <span className='text-green-400 font-semibold uppercase tracking-[3px] text-md'>
             Export • Import • Global Sourcing
           </span>
 
@@ -46,13 +46,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className='text-4xl md:text-6xl font-bold leading-tight mt-6'
+            className='text-3xl md:text-6xl font-bold leading-tight mt-6'
           >
             Connecting Bangladesh
             <span className='text-green-400'> to the World </span>
             Through Global Trade
           </motion.h1>
-
           <p className='text-gray-300 text-lg mt-6 leading-8 max-w-2xl'>
             Abdus ImpeX is an emerging international trading company focused on
             agricultural products, textiles and reliable global sourcing
@@ -124,7 +123,7 @@ export function ProductCategories() {
     <section className='py-24 bg-white' id='categories'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
             What We Offer
           </p>
 
@@ -132,7 +131,7 @@ export function ProductCategories() {
             Our Product Categories
           </h2>
 
-          <p className='text-gray-500 mt-4'>
+          <p className='text-gray-500 mt-4 text-lg max-w-2xl mx-auto'>
             Quality-focused sourcing across key industries.
           </p>
         </div>

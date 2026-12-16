@@ -69,14 +69,14 @@ const organizationJsonLd = {
     'Bangladesh-based import-export trading house specializing in agricultural products, garments, textiles, jute products, and global sourcing.',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '82, Kalabag, Bandar',
+    streetAddress: '82, Kalabag, Bandar-1410',
     addressLocality: 'Narayanganj',
     addressCountry: 'BD',
   },
   sameAs: [
     // আপনার তৈরি করা আসল প্রোফাইল লিংকগুলো এখানে রাখুন:
-    // 'https://www.facebook.com/abdusimpex',
-    // 'https://www.linkedin.com/company/abdusimpex',
+    'https://www.facebook.com/abdusimpex',
+    'https://www.linkedin.com/company/abdusimpex',
   ],
 }
 

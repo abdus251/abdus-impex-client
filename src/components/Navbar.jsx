@@ -61,7 +61,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className='sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
+    <header className='sticky top-4 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm items-center'>
       <nav className='mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
 
@@ -73,7 +73,7 @@ export default function Navbar() {
             height={70}
             priority
             sizes='(max-width: 640px) 150px, (max-width: 1024px) 180px, 220px'
-            className='h-auto w-full max-w-[150px] object-contain sm:max-w-[180px] lg:max-w-[220px]'
+            className='h-auto w-[250px] object-contain sm:w-[180px] lg:w-[220px]'
           />
         </Link>
         {/* Desktop Navigation */}
@@ -179,8 +179,7 @@ export default function Navbar() {
             rel='noopener noreferrer'
             className='inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100'
           >
-            <span>💬</span>
-            {/* <span>+8801913475179</span> */}
+            <span className='text-3xl'>💬</span>
           </a>
 
           <button
@@ -188,12 +187,12 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className='flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
+            className='flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
           >
             {isOpen ? (
-              <Xmark className='h-6 w-6' />
+              <Xmark className='h-12 w-12' />
             ) : (
-              <ListUl className='h-6 w-6' />
+              <ListUl className='h-12 w-12' />
             )}
           </button>
         </div>
