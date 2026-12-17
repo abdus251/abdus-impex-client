@@ -192,7 +192,7 @@ export default async function ProductsPage({ searchParams }) {
                 className='group flex flex-col overflow-hidden rounded-2xl border border-[#DCE3EC] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg'
               >
                 {/* Product Image */}
-                <div className='relative aspect-[4/3] overflow-hidden bg-[#F3F6FA]'>
+                <div className='relative h-full w-full `aspect-[4/3]` overflow-hidden bg-[#F3F6FA]'>
                   <img
                     src={imageSrc}
                     alt={product.title || 'Export product'}

@@ -53,13 +53,6 @@ export default function Navbar() {
     admin: '/dashboard/admin',
   }
 
-  if (user?.email && dashboardLink[user?.role]) {
-    navLinks.push({
-      label: 'Dashboard',
-      href: dashboardLink[user.role],
-    })
-  }
-
   return (
     <header className='sticky top-4 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm items-center'>
       <nav className='mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8'>
