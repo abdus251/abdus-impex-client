@@ -76,7 +76,8 @@ export default function GalleryManager() {
   const [saving, setSaving] = useState(false)
   const [toast, setToast] = useState(null) // { message, type: 'success' | 'error' }
 
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+  const baseUrl =
+    process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
 
   const showToast = (message, toastType = 'success') => {
     setToast({ message, type: toastType })

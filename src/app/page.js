@@ -10,7 +10,8 @@ import {
 } from '@/components/HomeSections'
 
 async function getProducts() {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+  const baseUrl =
+    process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
 
   try {
     const res = await fetch(`${baseUrl}/api/products`, {

@@ -25,7 +25,8 @@ const CATEGORY_TABS = [
 ]
 
 async function getProducts(category) {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+  const baseUrl =
+    process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
 
   const queryString = category
     ? `?category=${encodeURIComponent(category)}`

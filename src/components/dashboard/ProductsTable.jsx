@@ -101,7 +101,8 @@ export default function ProductsTable({ initialProducts = [] }) {
     setEditError('')
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+      const baseUrl =
+        process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
       const id = editingProduct._id || editingProduct.id
 
       const payload = {
@@ -149,7 +150,8 @@ export default function ProductsTable({ initialProducts = [] }) {
     if (!confirmed) return
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+      const baseUrl =
+        process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
       const id = product._id || product.id
 
       const res = await fetch(`${baseUrl}/api/products/${id}`, {

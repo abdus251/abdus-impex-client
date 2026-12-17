@@ -94,7 +94,8 @@ export default function GalleryPage() {
   const [activeItem, setActiveItem] = useState(null)
 
   useEffect(() => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+    const baseUrl =
+      process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
 
     fetch(`${baseUrl}/api/gallery`)
       .then((res) => (res.ok ? res.json() : []))

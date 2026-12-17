@@ -11,7 +11,8 @@ export default function QuotesTable({ initialQuotes = [] }) {
 
   const updateQuoteStatus = async (id, updates) => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+      const baseUrl =
+        process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
       const res = await fetch(`${baseUrl}/api/quotes/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },

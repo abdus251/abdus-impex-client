@@ -25,7 +25,8 @@ export default async function ExporterDashboardHomePage() {
   }
 
   // Fetch products after authorization
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+  const baseUrl =
+    process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
 
   let products = []
 

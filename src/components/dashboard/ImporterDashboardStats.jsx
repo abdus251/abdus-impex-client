@@ -49,7 +49,8 @@ export default function ImporterDashboardStats() {
     async function loadStats() {
       try {
         const baseUrl =
-          process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+          process.env.NEXT_PUBLIC_API_URL ||
+          '${process.env.NEXT_PUBLIC_API_URL}'
 
         const response = await fetch(
           `${baseUrl}/api/dashboard/importer/stats`,
