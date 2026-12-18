@@ -287,7 +287,7 @@ export default function Navbar() {
   const userDashboardHref = user?.role ? dashboardLink[user.role] : undefined
 
   return (
-    <header className='sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
+    <header className='sticky top-5 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm items-center justify-center'>
       <nav className='mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
         <Link href='/' className='flex items-center'>
@@ -298,7 +298,7 @@ export default function Navbar() {
             height={70}
             priority
             sizes='(max-width: 640px) 150px, (max-width: 1024px) 180px, 220px'
-            className='h-auto w-[180px] object-contain lg:w-[220px]'
+            className='h-auto w-[320px] object-contain lg:w-[420px]'
           />
         </Link>
 
