@@ -162,7 +162,9 @@ export function ProductCategories() {
                     </h3>
                   </div>
 
-                  <p className='text-gray-500 mt-4'>{item.description}</p>
+                  <p className='text-gray-500 text-lg mt-4'>
+                    {item.description}
+                  </p>
 
                   <ul className='grid grid-cols-2 gap-3 mt-6'>
                     {item.items.map((product) => (

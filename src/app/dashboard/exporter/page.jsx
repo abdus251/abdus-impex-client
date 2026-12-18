@@ -9,10 +9,16 @@ import DashboardStats from '@/components/dashboard/DashboardStats'
 export const dynamic = 'force-dynamic'
 
 export default async function ExporterDashboardHomePage() {
-  // Get current user session
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  let session = null
+
+  try {
+    session = await auth.api.getSession({
+      headers: await headers(),
+    })
+  } catch (error) {
+    console.error('Failed to get session on exporter dashboard:', error)
+    redirect('/auth/signin')
+  }
 
   // Not logged in
   if (!session?.user) {
@@ -24,23 +30,41 @@ export default async function ExporterDashboardHomePage() {
     redirect('/')
   }
 
-  // Fetch products after authorization
-  const baseUrl =
-    process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
+  const baseUrl = (
+    process.env.API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    ''
+  ).replace(/\/$/, '')
 
   let products = []
 
-  try {
-    const res = await fetch(`${baseUrl}/api/products`, {
-      cache: 'no-store',
-    })
+  if (baseUrl) {
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 10000)
 
-    if (res.ok) {
-      const data = await res.json()
-      products = Array.isArray(data) ? data : []
+    try {
+      const res = await fetch(`${baseUrl}/api/products`, {
+        cache: 'no-store',
+        signal: controller.signal,
+      })
+
+      if (res.ok) {
+        const data = await res.json()
+        products = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.products)
+            ? data.products
+            : []
+      } else {
+        console.error('Dashboard products API status:', res.status)
+      }
+    } catch (error) {
+      console.error('Failed to load products on dashboard:', error)
+    } finally {
+      clearTimeout(timeoutId)
     }
-  } catch (error) {
-    console.error('Failed to load products on dashboard:', error)
+  } else {
+    console.error('Missing NEXT_PUBLIC_API_URL on exporter dashboard')
   }
 
   return (
