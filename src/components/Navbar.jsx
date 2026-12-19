@@ -78,7 +78,7 @@ export default function Navbar() {
   const userDashboardHref = user?.role ? dashboardLink[user.role] : undefined
 
   return (
-    <header className='sticky top-8 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
+    <header className='sticky top-4 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
       <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
         <Link href='/' className='flex shrink-0 items-center'>
@@ -344,9 +344,7 @@ export default function Navbar() {
             rel='noopener noreferrer'
             className='inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100'
           >
-            <span className='text-2xl h-12 w-12 flex items-center justify-center'>
-              💬
-            </span>
+            <span className='text-2xl h-5'>💬</span>
           </a>
 
           <button
@@ -354,12 +352,12 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className='flex h-17 w-17 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
+            className='flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
           >
             {isOpen ? (
-              <Xmark className='h-12 w-12 flex items-center justify-center' />
+              <Xmark className='h-6 w-6' />
             ) : (
-              <ListUl className='h-12 w-12 flex items-center justify-center' />
+              <ListUl className='h-6 w-6' />
             )}
           </button>
         </div>
