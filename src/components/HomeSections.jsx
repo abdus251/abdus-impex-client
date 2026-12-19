@@ -159,24 +159,25 @@ export function ProductCategories() {
                   />
                 </div>
 
+                {/* Agricultural Products */}
                 <div className='p-8'>
                   <div className='flex items-center gap-3'>
-                    <Icon className='text-green-600' size={28} />
+                    <Icon className='text-green-600' size={30} />
 
-                    <h3 className='text-2xl font-bold text-slate-900'>
+                    <h3 className='text-3xl font-bold text-slate-900'>
                       {item.title}
                     </h3>
                   </div>
 
-                  <p className='text-gray-500 text-lg mt-4'>
+                  <p className='text-gray-500 text-2xl mt-4'>
                     {item.description}
                   </p>
 
-                  <ul className='grid grid-cols-2 gap-3 mt-6'>
+                  <ul className='grid grid-cols-2 gap-3 mt-6 '>
                     {item.items.map((product) => (
                       <li
                         key={product}
-                        className='flex items-center gap-2 text-sm text-slate-700'
+                        className='flex items-center gap-2 text-lg text-slate-700'
                       >
                         <CheckCircle2
                           size={16}
@@ -189,7 +190,7 @@ export function ProductCategories() {
 
                   <Link
                     href={item.href}
-                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900'
+                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900 text-xl'
                   >
                     Explore Category <ArrowRight size={18} />
                   </Link>
@@ -216,12 +217,13 @@ export function About() {
           />
           <div className='absolute -bottom-5 -right-3 md:-right-5 bg-green-700 text-white p-7 rounded-xl shadow-xl'>
             <h3 className='text-3xl font-bold'>Global</h3>
-            <p className='text-sm mt-1'>Trade Vision</p>
+            <p className='text-lg mt-1'>Trade Vision</p>
           </div>
         </div>
 
+        {/* WHO WE ARE */}
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
+          <p className='text-green-600 text-lg font-bold uppercase tracking-widest'>
             Who We Are
           </p>
 
@@ -229,18 +231,18 @@ export function About() {
             Building Connections Through International Trade
           </h2>
 
-          <p className='text-gray-600 mt-6 leading-8'>
+          <p className='text-gray-600 text-lg mt-6 leading-8'>
             Abdus ImpeX is a startup trading company from Bangladesh,
             established with a vision to connect quality products and reliable
             suppliers with buyers around the world.
           </p>
 
-          <p className='text-gray-600 mt-4 leading-8'>
+          <p className='text-gray-600 mt-4 leading-8 text-lg'>
             Our business focuses on agricultural commodities, textile products,
             international sourcing and import-export opportunities.
           </p>
 
-          <div className='space-y-4 mt-7'>
+          <div className='space-y-4 mt-7 text-lg'>
             {[
               'Customer-focused business approach',
               'Responsible sourcing practices',
@@ -255,7 +257,7 @@ export function About() {
 
           <a
             href='#quote'
-            className='inline-flex items-center gap-2 bg-slate-900 text-white px-7 py-4 rounded-lg mt-9 hover:bg-green-700 transition'
+            className='inline-flex items-center text-lg gap-2 bg-slate-900 text-white px-7 py-4 rounded-lg mt-9 hover:bg-green-700 transition'
           >
             Contact Us <ArrowRight size={18} />
           </a>
@@ -292,7 +294,7 @@ export function Services() {
     <section id='services' className='py-24 bg-white'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
+          <p className='text-green-600 text-lg font-bold uppercase tracking-widest'>
             Our Expertise
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
@@ -314,15 +316,15 @@ export function Services() {
                     size={30}
                   />
                 </div>
-                <h3 className='text-xl font-bold mt-7 text-slate-900'>
+                <h3 className='text-2xl font-bold mt-7 text-slate-900'>
                   {service.title}
                 </h3>
-                <p className='text-gray-500 mt-4 leading-7'>
+                <p className='text-gray-500 mt-4 leading-7 text-lg'>
                   {service.description}
                 </p>
                 <a
                   href='#quote'
-                  className='text-green-700 font-semibold inline-flex items-center gap-2 mt-6'
+                  className='text-green-700 text-2xl font-semibold inline-flex items-center gap-2 mt-6'
                 >
                   Learn More <ArrowRight size={17} />
                 </a>
@@ -344,7 +346,7 @@ export function FeaturedProducts({ products = [] }) {
       <div className='max-w-7xl mx-auto px-6'>
         <div className='flex flex-wrap justify-between items-end gap-5 mb-12'>
           <div>
-            <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
+            <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
               Our Catalogue
             </p>
 
@@ -352,14 +354,14 @@ export function FeaturedProducts({ products = [] }) {
               Featured Products
             </h2>
 
-            <p className='text-gray-500 mt-4'>
+            <p className='text-gray-500 mt-4 text-lg'>
               Explore our available products and sourcing opportunities.
             </p>
           </div>
 
           <Link
             href='/products'
-            className='text-green-700 font-semibold flex items-center gap-2 hover:text-green-900'
+            className='text-green-700 font-semibold text-xl flex items-center gap-2 hover:text-green-900'
           >
             View All Products <ArrowRight size={18} />
           </Link>
@@ -371,11 +373,11 @@ export function FeaturedProducts({ products = [] }) {
           <div className='rounded-2xl border border-gray-200 bg-white p-12 text-center'>
             <Package size={40} className='mx-auto text-gray-400' />
 
-            <h3 className='text-lg font-bold text-slate-900 mt-4'>
+            <h3 className='text-2xl font-bold text-slate-900 mt-4'>
               Products Coming Soon
             </h3>
 
-            <p className='text-gray-500 mt-2'>
+            <p className='text-gray-500 mt-2 text-lg'>
               Our product catalogue is being updated.
             </p>
           </div>
@@ -384,7 +386,7 @@ export function FeaturedProducts({ products = [] }) {
         <div className='text-center mt-10'>
           <Link
             href='/products'
-            className='inline-flex items-center gap-2 rounded-lg bg-green-700 px-7 py-3 text-white font-semibold hover:bg-green-800 transition'
+            className='inline-flex text-lg items-center gap-2 rounded-lg bg-green-700 px-7 py-3 text-white font-semibold hover:bg-green-800 transition'
           >
             Explore Full Catalogue <ArrowRight size={18} />
           </Link>
@@ -423,13 +425,13 @@ export function WhyChooseUs() {
     <section className='py-24 bg-slate-950 text-white'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-400 font-bold uppercase tracking-widest text-sm'>
+          <p className='text-green-400 font-bold uppercase tracking-widest text-lg'>
             Our Commitment
           </p>
           <h2 className='text-3xl md:text-4xl font-bold mt-3'>
             Why Work With Abdus ImpeX?
           </h2>
-          <p className='text-gray-400 mt-4'>
+          <p className='text-gray-400 mt-4 text-lg'>
             Building trade relationships through trust and commitment.
           </p>
         </div>
@@ -443,8 +445,10 @@ export function WhyChooseUs() {
                 className='border border-white/10 bg-white/5 rounded-xl p-7 hover:bg-white/10 transition'
               >
                 <Icon className='text-green-400' size={36} />
-                <h3 className='text-xl font-bold mt-6'>{reason.title}</h3>
-                <p className='text-gray-400 mt-4 leading-7'>{reason.text}</p>
+                <h3 className='text-2xl font-bold mt-6'>{reason.title}</h3>
+                <p className='text-gray-400 mt-4 leading-7 text-lg'>
+                  {reason.text}
+                </p>
               </div>
             )
           })}
@@ -460,13 +464,13 @@ export function GlobalMarket() {
     <section className='py-24 bg-white'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
             International Presence
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
             Connecting Businesses Across Global Markets
           </h2>
-          <p className='text-gray-600 mt-6 leading-8'>
+          <p className='text-gray-600 mt-6 leading-8 text-lg'>
             We welcome inquiries from international importers, wholesalers,
             distributors, manufacturers and sourcing partners. Our goal is to
             develop reliable business relationships across borders.
@@ -506,7 +510,7 @@ export function GlobalMarket() {
                 <h3 className='font-bold text-slate-900'>
                   Worldwide Trade Vision
                 </h3>
-                <p className='text-sm text-gray-500'>
+                <p className='text-lg text-gray-500'>
                   Bangladesh to international markets
                 </p>
               </div>
@@ -554,13 +558,13 @@ export function RequestQuote() {
     <section id='quote' className='py-24 bg-slate-50'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-sm'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
             Let's Work Together
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
             Request a Quote
           </h2>
-          <p className='text-gray-600 mt-6 leading-8'>
+          <p className='text-gray-600 mt-6 leading-8 text-lg'>
             Interested in our products or sourcing services? Send us your
             requirements. We welcome inquiries from buyers and business partners
             worldwide.
@@ -572,7 +576,7 @@ export function RequestQuote() {
                 <Mail className='text-green-700' />
               </div>
               <div>
-                <p className='text-sm text-gray-500'>Email</p>
+                <p className='text-lg text-gray-500'>Email</p>
                 <p className='font-semibold text-slate-900'>
                   info@abdusimpex.com
                 </p>
@@ -584,7 +588,7 @@ export function RequestQuote() {
                 <MapPin className='text-green-700' />
               </div>
               <div>
-                <p className='text-sm text-gray-500'>Location</p>
+                <p className='text-lg text-gray-500'>Location</p>
                 <p className='font-semibold text-slate-900'>Bangladesh</p>
               </div>
             </div>
@@ -597,7 +601,7 @@ export function RequestQuote() {
         >
           <div className='grid sm:grid-cols-2 gap-5'>
             <div>
-              <label className='block text-sm font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg font-semibold mb-2 text-slate-700'>
                 Full Name *
               </label>
               <input
@@ -609,7 +613,7 @@ export function RequestQuote() {
             </div>
 
             <div>
-              <label className='block text-sm font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg font-semibold mb-2 text-slate-700'>
                 Company Name
               </label>
               <input
@@ -621,7 +625,7 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-sm font-semibold mb-2 text-slate-700'>
+            <label className='block text-lg font-semibold mb-2 text-slate-700'>
               Business Email *
             </label>
             <input
@@ -635,7 +639,7 @@ export function RequestQuote() {
 
           <div className='grid sm:grid-cols-2 gap-5'>
             <div>
-              <label className='block text-sm font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg font-semibold mb-2 text-slate-700'>
                 Country *
               </label>
               <input
@@ -647,7 +651,7 @@ export function RequestQuote() {
             </div>
 
             <div>
-              <label className='block text-sm font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg font-semibold mb-2 text-slate-700'>
                 Product *
               </label>
               <select
@@ -666,7 +670,7 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-sm font-semibold mb-2 text-slate-700'>
+            <label className='block text-lg font-semibold mb-2 text-slate-700'>
               Required Quantity
             </label>
             <input
@@ -677,7 +681,7 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-sm font-semibold mb-2 text-slate-700'>
+            <label className='block text-lg font-semibold mb-2 text-slate-700'>
               Your Requirements *
             </label>
             <textarea

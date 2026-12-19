@@ -16,214 +16,6 @@ const productSubmenus = [
   {
     name: 'Garments Item',
     href: '/products?category=garments',
-    children: [
-      {
-        name: 'Men',
-        href: '/products?category=garments&audience=men',
-        children: [
-          {
-            name: 'Half Sleeve T-shirt',
-            href: '/products?category=garments&audience=men&type=half-sleeve-t-shirt',
-            children: [
-              {
-                name: 'Blank',
-                href: '/products?category=garments&audience=men&type=half-sleeve-t-shirt&style=blank',
-              },
-              {
-                name: 'Cut & Stitch',
-                href: '/products?category=garments&audience=men&type=half-sleeve-t-shirt&style=cut-and-stitch',
-              },
-              {
-                name: 'Drop Shoulder T-shirt',
-                href: '/products?category=garments&audience=men&type=half-sleeve-t-shirt&style=drop-shoulder',
-              },
-              {
-                name: 'Printed',
-                href: '/products?category=garments&audience=men&type=half-sleeve-t-shirt&style=printed',
-              },
-            ],
-          },
-          {
-            name: 'Full Sleeve T-shirt',
-            href: '/products?category=garments&audience=men&type=full-sleeve-t-shirt',
-            children: [
-              {
-                name: 'Blank',
-                href: '/products?category=garments&audience=men&type=full-sleeve-t-shirt&style=blank',
-              },
-              {
-                name: 'Cut & Stitch',
-                href: '/products?category=garments&audience=men&type=full-sleeve-t-shirt&style=cut-and-stitch',
-              },
-              {
-                name: 'Drop Shoulder T-shirt',
-                href: '/products?category=garments&audience=men&type=full-sleeve-t-shirt&style=drop-shoulder',
-              },
-              {
-                name: 'Printed',
-                href: '/products?category=garments&audience=men&type=full-sleeve-t-shirt&style=printed',
-              },
-            ],
-          },
-          {
-            name: 'Polo T-shirt',
-            href: '/products?category=garments&audience=men&type=polo-t-shirt',
-            children: [
-              {
-                name: 'Classic',
-                href: '/products?category=garments&audience=men&type=polo-t-shirt&style=classic',
-              },
-              {
-                name: 'Cut & Stitch',
-                href: '/products?category=garments&audience=men&type=polo-t-shirt&style=cut-and-stitch',
-              },
-              {
-                name: 'Printed',
-                href: '/products?category=garments&audience=men&type=polo-t-shirt&style=printed',
-              },
-            ],
-          },
-          {
-            name: 'Sports Trouser',
-            href: '/products?category=garments&audience=men&type=sports-trouser',
-          },
-          {
-            name: 'Shorts',
-            href: '/products?category=garments&audience=men&type=shorts',
-          },
-          {
-            name: 'Pajama',
-            href: '/products?category=garments&audience=men&type=pajama',
-          },
-        ],
-      },
-      {
-        name: 'Women',
-        href: '/products?category=garments&audience=women',
-        children: [
-          {
-            name: 'T-shirt',
-            href: '/products?category=garments&audience=women&type=t-shirt',
-          },
-          {
-            name: 'Kurti Tunic And Tops',
-            href: '/products?category=garments&audience=women&type=kurti-tunic-tops',
-          },
-          {
-            name: 'Comfy Trouser',
-            href: '/products?category=garments&audience=women&type=comfy-trouser',
-          },
-          {
-            name: 'Pajamas',
-            href: '/products?category=garments&audience=women&type=pajamas',
-          },
-        ],
-      },
-      {
-        name: 'Kids',
-        href: '/products?category=garments&audience=kids',
-        children: [
-          {
-            name: 'Boys',
-            href: '/products?category=garments&audience=kids&gender=boys',
-            children: [
-              {
-                name: 'Blank T-shirt',
-                href: '/products?category=garments&audience=kids&gender=boys&type=blank-t-shirt',
-              },
-              {
-                name: 'Boys Combo Set',
-                href: '/products?category=garments&audience=kids&gender=boys&type=combo-set',
-              },
-              {
-                name: 'Full Sleeve T-shirt',
-                href: '/products?category=garments&audience=kids&gender=boys&type=full-sleeve-t-shirt',
-              },
-              {
-                name: 'Polo T-shirt',
-                href: '/products?category=garments&audience=kids&gender=boys&type=polo-t-shirt',
-              },
-              {
-                name: 'Trouser',
-                href: '/products?category=garments&audience=kids&gender=boys&type=trouser',
-              },
-            ],
-          },
-          {
-            name: 'Girls',
-            href: '/products?category=garments&audience=kids&gender=girls',
-            children: [
-              {
-                name: 'Blank T-shirt',
-                href: '/products?category=garments&audience=kids&gender=girls&type=blank-t-shirt',
-              },
-              {
-                name: 'Girls Combo Set',
-                href: '/products?category=garments&audience=kids&gender=girls&type=combo-set',
-              },
-              {
-                name: 'Full Sleeve T-shirt',
-                href: '/products?category=garments&audience=kids&gender=girls&type=full-sleeve-t-shirt',
-              },
-              {
-                name: 'Trouser',
-                href: '/products?category=garments&audience=kids&gender=girls&type=trouser',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        name: 'Teens',
-        href: '/products?category=garments&audience=teens',
-        children: [
-          {
-            name: 'Boys',
-            href: '/products?category=garments&audience=teens&gender=boys',
-            children: [
-              {
-                name: 'Blank T-shirt',
-                href: '/products?category=garments&audience=teens&gender=boys&type=blank-t-shirt',
-              },
-              {
-                name: 'Design T-shirt',
-                href: '/products?category=garments&audience=teens&gender=boys&type=design-t-shirt',
-              },
-              {
-                name: 'Full Sleeve T-shirt',
-                href: '/products?category=garments&audience=teens&gender=boys&type=full-sleeve-t-shirt',
-              },
-              {
-                name: 'Drop Shoulder',
-                href: '/products?category=garments&audience=teens&gender=boys&type=drop-shoulder',
-              },
-              {
-                name: 'Sports Trouser',
-                href: '/products?category=garments&audience=teens&gender=boys&type=sports-trouser',
-              },
-            ],
-          },
-          {
-            name: 'Girls',
-            href: '/products?category=garments&audience=teens&gender=girls',
-            children: [
-              {
-                name: 'Full Sleeve T-shirt',
-                href: '/products?category=garments&audience=teens&gender=girls&type=full-sleeve-t-shirt',
-              },
-              {
-                name: 'Kurti Tunic And Tops',
-                href: '/products?category=garments&audience=teens&gender=girls&type=kurti-tunic-tops',
-              },
-              {
-                name: 'Kurti',
-                href: '/products?category=garments&audience=teens&gender=girls&type=kurti',
-              },
-            ],
-          },
-        ],
-      },
-    ],
   },
   { name: 'Jute Item', href: '/products?category=jute' },
   { name: 'Agriculture Item', href: '/products?category=agriculture' },
@@ -279,7 +71,6 @@ export default function Navbar() {
   const activeAudienceNode =
     garmentsNode?.children?.find((aud) => aud.name === activeAudienceName) ||
     garmentsNode?.children?.[0]
-
   const mobileAudienceNode =
     garmentsNode?.children?.find((aud) => aud.name === mobileAudience) ||
     garmentsNode?.children?.[0]
@@ -287,35 +78,35 @@ export default function Navbar() {
   const userDashboardHref = user?.role ? dashboardLink[user.role] : undefined
 
   return (
-    <header className='sticky top-5 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm items-center justify-center'>
-      <nav className='mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8'>
+    <header className='sticky top-4 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
+      <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
-        <Link href='/' className='flex items-center'>
+        <Link href='/' className='flex shrink-0 items-center'>
           <Image
             src='/images/abdus-impex-logo.png'
             alt='Abdus ImpeX'
             width={220}
             height={70}
             priority
-            sizes='(max-width: 640px) 150px, (max-width: 1024px) 180px, 220px'
-            className='h-auto w-[320px] object-contain lg:w-[420px]'
+            sizes='(max-width: 640px) 280px, (max-width: 1024px) 380px, 320px'
+            className='h-12 w-auto object-contain sm:h-14 lg:h-16'
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className='hidden items-center gap-8 lg:flex'>
+        <div className='hidden items-center justify-center gap-6 lg:flex xl:gap-8'>
           {navLinks.map((link) =>
             link.submenus ? (
               <div
                 key={link.label}
-                className='relative py-6'
+                className='relative flex items-center py-6'
                 onMouseEnter={() => setDesktopMegaOpen(true)}
                 onMouseLeave={() => setDesktopMegaOpen(false)}
               >
                 <Link
                   href={link.href}
                   onFocus={() => setDesktopMegaOpen(true)}
-                  className='inline-flex items-center gap-1.5 text-sm font-semibold text-gray-700 transition-colors hover:text-[#0B1F3A]'
+                  className='inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-gray-700 transition-colors hover:text-[#0B1F3A]'
                 >
                   {link.label}
                   <ChevronDown
@@ -325,11 +116,9 @@ export default function Navbar() {
                   />
                 </Link>
 
-                {/* Desktop Mega Menu */}
                 {desktopMegaOpen && (
                   <div className='fixed top-20 left-1/2 z-50 w-[min(1040px,94vw)] -translate-x-1/2 rounded-xl border border-[#DCE3EC] bg-white p-5 shadow-xl'>
                     <div className='grid grid-cols-12 gap-5'>
-                      {/* Left: 5 Submenus */}
                       <div className='col-span-3 border-r border-gray-100 pr-3'>
                         <ul className='space-y-1'>
                           {link.submenus.map((sub) => {
@@ -362,12 +151,10 @@ export default function Navbar() {
                         </ul>
                       </div>
 
-                      {/* Right: Extended Tree */}
                       <div className='col-span-9'>
                         {activeSubmenuNode?.name === 'Garments Item' &&
                         garmentsNode?.children ? (
                           <div>
-                            {/* Audience Tabs */}
                             <div className='mb-4 flex flex-wrap items-center gap-2 border-b border-gray-100 pb-3'>
                               {garmentsNode.children.map((aud) => (
                                 <button
@@ -397,7 +184,6 @@ export default function Navbar() {
                               </Link>
                             </div>
 
-                            {/* Columns */}
                             <div className='grid max-h-[380px] grid-cols-3 gap-4 overflow-y-auto pr-1'>
                               {activeAudienceNode?.children?.map((group) => (
                                 <div
@@ -486,7 +272,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className='text-sm font-semibold text-gray-700 transition-colors hover:text-[#0B1F3A]'
+                className='inline-flex items-center text-sm font-semibold whitespace-nowrap text-gray-700 transition-colors hover:text-[#0B1F3A]'
               >
                 {link.label}
               </Link>
@@ -495,14 +281,14 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Actions */}
-        <div className='hidden items-center gap-4 lg:flex'>
+        <div className='hidden shrink-0 items-center gap-3 lg:flex xl:gap-4'>
           <a
             href={WHATSAPP_URL}
             target='_blank'
             rel='noopener noreferrer'
             className='inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100 xl:text-sm'
           >
-            <span>💬</span>
+            <span className=''>💬</span>
             <span>WhatsApp</span>
           </a>
 
@@ -512,19 +298,19 @@ export default function Navbar() {
             </span>
           ) : user ? (
             <>
-              <span className='text-sm font-medium text-gray-800'>
+              <span className='text-sm font-medium whitespace-nowrap text-gray-800'>
                 Hi, {user.name}!
               </span>
               <button
                 onClick={handleSignOut}
-                className='rounded-md px-3 py-1.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-100 hover:text-red-600'
+                className='rounded-md px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:bg-gray-100 hover:text-red-600'
               >
                 Sign Out
               </button>
               {userDashboardHref && (
                 <Link
                   href={userDashboardHref}
-                  className='flex items-center gap-2 text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A]'
+                  className='flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
                 >
                   <Person className='h-4 w-4' />
                   Dashboard
@@ -551,14 +337,16 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Right Group */}
-        <div className='flex items-center gap-2 lg:hidden'>
+        <div className='flex shrink-0 items-center gap-2 lg:hidden'>
           <a
             href={WHATSAPP_URL}
             target='_blank'
             rel='noopener noreferrer'
             className='inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100'
           >
-            <span className='text-2xl'>💬</span>
+            <span className='text-2xl h-12 w-12 flex items-center justify-center'>
+              💬
+            </span>
           </a>
 
           <button
@@ -566,12 +354,12 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className='flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
+            className='flex h-17 w-17 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
           >
             {isOpen ? (
-              <Xmark className='h-6 w-6' />
+              <Xmark className='h-12 w-12 flex items-center justify-center' />
             ) : (
-              <ListUl className='h-6 w-6' />
+              <ListUl className='h-12 w-12 flex items-center justify-center' />
             )}
           </button>
         </div>
@@ -673,7 +461,7 @@ export default function Navbar() {
                                               onClick={closeMenu}
                                               className='block text-xs text-gray-600'
                                             >
-                                              • {child.name}
+                                              - {child.name}
                                             </Link>
                                           </div>
                                         ))}

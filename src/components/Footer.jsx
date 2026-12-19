@@ -66,7 +66,7 @@ export default function Footer() {
                   </span>
                 </h2>
 
-                <p className='mt-4 max-w-lg text-sm leading-7 text-blue-100/75 md:text-base'>
+                <p className='mt-4 max-w-lg text-lg leading-7 text-blue-100/75 md:text-base'>
                   Looking for reliable agricultural and textile sourcing from
                   Bangladesh? Let's discuss your next business opportunity.
                 </p>
@@ -75,13 +75,13 @@ export default function Footer() {
               <div className='lg:justify-self-end'>
                 <Link
                   href='/request-quote'
-                  className='group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-7 py-4 text-sm font-bold text-[#0b2745] shadow-xl shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:bg-sky-100 sm:w-auto'
+                  className='group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-7 py-4 text-lg font-bold text-[#0b2745] shadow-xl shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:bg-sky-100 sm:w-auto'
                 >
                   Request a Business Quote
                   <ArrowRight className='h-5 w-5 transition-transform duration-300 group-hover:translate-x-1' />
                 </Link>
 
-                <p className='mt-4 text-center text-xs text-blue-100/60 lg:text-left'>
+                <p className='mt-4 text-center text-md text-blue-100/60 lg:text-left'>
                   Tell us what you need. We'll discuss your requirements.
                 </p>
               </div>
@@ -95,19 +95,19 @@ export default function Footer() {
         {/* Company */}
         <div className='lg:col-span-4'>
           {/* LOGO */}
-          <Link href='/' className='flex min-w-0 shrink-0 items-center'>
+          <Link href='/' className='inline-flex items-center'>
             <Image
               src='/images/abdus-impeX-global-trade-logo-white.png'
               alt='Abdus ImpeX Global Trade'
               width={440}
               height={140}
               priority
-              sizes='(max-width: 480px) 125px, (max-width: 640px) 145px, (max-width: 768px) 165px, (max-width: 1024px) 185px, 220px'
-              className='block h-auto w-[125px] object-contain min-[480px]:w-[145px] sm:w-[165px] md:w-[185px] lg:w-[220px]'
+              sizes='(max-width: 640px) 240px, (max-width: 1024px) 320px, 380px'
+              className='!h-auto !w-[240px] max-w-none object-contain sm:!w-[320px] lg:!w-[380px]'
             />
           </Link>
 
-          <p className='mt-7 max-w-sm text-sm leading-7 text-slate-400'>
+          <p className='mt-7 max-w-sm text-lg leading-7 text-slate-400'>
             Abdus ImpeX is a Bangladesh-based international trading business
             focused on agricultural and textile products. We connect global
             buyers with sourcing opportunities and professional trade support.
@@ -119,7 +119,7 @@ export default function Footer() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='Facebook'
-              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-sm font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
+              className='flex h-16 w-16 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-3xl leading-none font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
             >
               f
             </a>
@@ -129,7 +129,7 @@ export default function Footer() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='LinkedIn'
-              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs font-bold text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
+              className='flex h-16 w-16 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl leading-none font-bold tracking-tight text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
             >
               in
             </a>
@@ -139,7 +139,7 @@ export default function Footer() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='Instagram'
-              className='flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-lg text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
+              className='flex h-16 w-16 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-4xl leading-none text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:bg-[#D4A63C] hover:text-white'
             >
               ◎
             </a>
@@ -148,15 +148,15 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div className='lg:col-span-2'>
-          <h3 className='mb-7 text-sm font-bold uppercase tracking-[2px] text-white'>
+          <h3 className='mb-7 text-base font-bold uppercase tracking-[2px] text-white'>
             Company
           </h3>
 
           <ul className='space-y-4'>
             {quickLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} className={linkStyle}>
-                  <span className='h-1 w-1 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
+                <Link href={link.href} className={`${linkStyle} !text-lg`}>
+                  <span className='h-1.5 w-1.5 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   {link.name}
                 </Link>
               </li>
@@ -166,7 +166,7 @@ export default function Footer() {
 
         {/* Products */}
         <div className='lg:col-span-3'>
-          <h3 className='mb-7 flex items-center gap-2 text-sm font-bold uppercase tracking-[2px] text-white'>
+          <h3 className='mb-7 flex items-center gap-2 text-base font-bold uppercase tracking-[2px] text-white'>
             <Box className='h-5 w-5 text-[#D4A63C]' />
             Our Products
           </h3>
@@ -174,15 +174,15 @@ export default function Footer() {
           <ul className='space-y-4'>
             {productLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} className={linkStyle}>
-                  <span className='h-1 w-1 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
+                <Link href={link.href} className={`${linkStyle} !text-lg`}>
+                  <span className='h-1.5 w-1.5 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   {link.name}
                 </Link>
               </li>
             ))}
           </ul>
 
-          <h3 className='mb-6 mt-10 flex items-center gap-2 text-sm font-bold uppercase tracking-[2px] text-white'>
+          <h3 className='mb-6 mt-10 flex items-center gap-2 text-base font-bold uppercase tracking-[2px] text-white'>
             <Person className='h-5 w-5 text-[#D4A63C]' />
             Buyer Support
           </h3>
@@ -190,7 +190,7 @@ export default function Footer() {
           <ul className='space-y-4'>
             {buyerLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} className={linkStyle}>
+                <Link href={link.href} className={`${linkStyle} !text-lg`}>
                   {link.name}
                 </Link>
               </li>
@@ -200,38 +200,38 @@ export default function Footer() {
 
         {/* Contact */}
         <div className='lg:col-span-3'>
-          <h3 className='mb-7 text-sm font-bold uppercase tracking-[2px] text-white'>
+          <h3 className='mb-7 text-base font-bold uppercase tracking-[2px] text-white'>
             Get In Touch
           </h3>
 
           <ul className='space-y-6'>
             <li className='flex items-start gap-4'>
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
+              <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
                 <GeoPin className={iconStyle} />
               </div>
 
               <div>
-                <p className='text-xs font-semibold uppercase tracking-wider text-slate-500'>
+                <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>
                   Location
                 </p>
-                <p className='mt-1 text-sm leading-6 text-slate-300'>
+                <p className='mt-1 text-lg leading-6 text-slate-200'>
                   Bangladesh
                 </p>
               </div>
             </li>
 
             <li className='flex items-start gap-4'>
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
+              <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
                 <Envelope className={iconStyle} />
               </div>
 
               <div>
-                <p className='text-xs font-semibold uppercase tracking-wider text-slate-500'>
+                <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>
                   Email
                 </p>
                 <a
-                  href='mailto:hello@yourdomain.com'
-                  className='mt-1 block break-all text-sm text-slate-300 transition-colors hover:text-[#D4A63C]'
+                  href='mailto:info@abdusimpex.com'
+                  className='mt-1 block break-all text-lg text-slate-200 transition-colors hover:text-[#D4A63C]'
                 >
                   info@abdusimpex.com
                 </a>
@@ -239,17 +239,17 @@ export default function Footer() {
             </li>
 
             <li className='flex items-start gap-4'>
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
-                <span className='text-lg text-[#D4A63C]'>☎</span>
+              <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#D4A63C]/20 bg-sky-400/10'>
+                <span className='text-xl text-[#D4A63C]'>☎</span>
               </div>
 
               <div>
-                <p className='text-xs font-semibold uppercase tracking-wider text-slate-500'>
+                <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>
                   Phone
                 </p>
                 <a
-                  href='tel:+8801000000000'
-                  className='mt-1 block text-sm text-slate-300 transition-colors hover:text-[#D4A63C]'
+                  href='tel:+8801913475179'
+                  className='mt-1 block text-lg text-slate-200 transition-colors hover:text-[#D4A63C]'
                 >
                   +8801913475179
                 </a>
@@ -259,10 +259,10 @@ export default function Footer() {
 
           <Link
             href='/contact'
-            className='group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#D4A63C] transition-colors hover:text-[#E5BC62]'
+            className='group mt-8 inline-flex items-center gap-2 text-lg font-semibold text-[#D4A63C] transition-colors hover:text-[#E5BC62]'
           >
             Contact Our Team
-            <ArrowRight className='h-4 w-4 transition-transform duration-300 group-hover:translate-x-1' />
+            <ArrowRight className='h-5 w-5 transition-transform duration-300 group-hover:translate-x-1' />
           </Link>
         </div>
       </div>
@@ -270,11 +270,11 @@ export default function Footer() {
       {/* Bottom Footer */}
       <div className='relative border-t border-white/10'>
         <div className='mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-7 text-center md:flex-row lg:px-8'>
-          <p className='text-xs text-slate-500'>
+          <p className='text-lg text-slate-400'>
             © {new Date().getFullYear()} Abdus ImpeX. All rights reserved.
           </p>
 
-          <div className='flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-slate-500'>
+          <div className='flex flex-wrap justify-center gap-x-7 gap-y-3 text-lg text-slate-300'>
             <Link
               href='/privacy-policy'
               className='transition-colors hover:text-[#D4A63C]'
@@ -297,8 +297,8 @@ export default function Footer() {
             </Link>
           </div>
 
-          <p className='flex items-center gap-2 text-xs font-medium text-slate-500'>
-            <Globe className='h-4 w-4 text-[#D4A63C]' />
+          <p className='flex items-center gap-2 text-lg font-medium text-slate-300'>
+            <Globe className='h-5 w-5 text-[#D4A63C]' />
             Made in Bangladesh
           </p>
         </div>
