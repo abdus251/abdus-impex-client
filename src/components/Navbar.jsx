@@ -78,7 +78,7 @@ export default function Navbar() {
   const userDashboardHref = user?.role ? dashboardLink[user.role] : undefined
 
   return (
-    <header className='sticky top-4 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
+    <header className='sticky top-8 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
       <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
         <Link href='/' className='flex shrink-0 items-center'>
