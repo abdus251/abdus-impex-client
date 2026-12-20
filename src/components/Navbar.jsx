@@ -337,7 +337,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Right Group */}
-        <div className='flex shrink-0 items-center gap-2 md:hidden'>
+        <div className='flex shrink-0 items-center gap-2 lg:hidden'>
           <a
             href={WHATSAPP_URL}
             target='_blank'
