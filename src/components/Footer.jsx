@@ -40,7 +40,7 @@ const iconStyle = 'h-5 w-5 shrink-0 text-[#D4A63C]'
 
 export default function Footer() {
   return (
-    <footer className='relative overflow-hidden bg-[#071426] text-slate-300'>
+    <footer className='print:hidden relative overflow-hidden bg-[#071426] text-slate-300'>
       {/* Decorative background */}
       <div className='pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[120px]' />
       <div className='pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-[120px]' />
