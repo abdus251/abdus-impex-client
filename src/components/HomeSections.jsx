@@ -49,7 +49,10 @@ export function Hero() {
             className='text-3xl md:text-6xl font-bold leading-tight mt-6'
           >
             Connecting Bangladesh
-            <span className='text-green-400'> to the World </span>
+            <span className='text-green-400 sm:text-red-700 md:text-blue-700'>
+              {' '}
+              to the World{' '}
+            </span>
             Through Global Trade
           </motion.h1>
           <p className='text-gray-300 text-lg mt-6 leading-8 max-w-2xl'>
