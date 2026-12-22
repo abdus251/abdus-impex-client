@@ -137,12 +137,12 @@ export function ProductCategories() {
             Our Product Categories
           </h2>
 
-          <p className='text-gray-500 mt-4 text-lg max-w-2xl mx-auto'>
+          <p className='text-gray-500 mt-4 text-xl max-w-2xl mx-auto'>
             Quality-focused sourcing across key industries.
           </p>
         </div>
 
-        <div className='grid md:grid-cols-2 gap-8'>
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
           {categories.map((item) => {
             const Icon = item.icon
 
