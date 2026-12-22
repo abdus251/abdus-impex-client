@@ -162,9 +162,8 @@ export function ProductCategories() {
                 {/* Agricultural Products */}
                 <div className='p-8'>
                   <div className='flex items-center gap-3'>
-                    <Icon className='text-green-600' size={30} />
-
-                    <h3 className='text-3xl font-bold text-slate-900'>
+                    <Icon className='h-[30px] w-[30px] text-green-600 md:h-10 md:w-10' />
+                    <h3 className='text-3xl md:text-5xl font-bold text-slate-900'>
                       {item.title}
                     </h3>
                   </div>
