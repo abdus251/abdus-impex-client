@@ -61,14 +61,14 @@ export function Hero() {
           <div className='flex flex-wrap gap-4 mt-9'>
             <a
               href='#products'
-              className='bg-green-600 hover:bg-green-700 px-7 py-4 rounded-lg font-semibold flex items-center gap-2 text-lg  md:text-4xl lg:text-2xl'
+              className='bg-green-600 hover:bg-green-700 px-7 py-4 rounded-lg font-semibold flex items-center gap-2 text-xl  md:text-2xl lg:text-4xl'
             >
               Explore Products <ArrowRight size={19} />
             </a>
 
             <a
               href='#quote'
-              className='border border-white/50 hover:bg-white text-lg  md:text-4xl lg:text-2xl hover:text-slate-950 px-7 py-4 rounded-lg font-semibold'
+              className='border border-white/50 hover:bg-white text-xl  md:text-2xl lg:text-4xl hover:text-slate-950 px-7 py-4 rounded-lg font-semibold'
             >
               Request a Quote
             </a>
@@ -398,9 +398,7 @@ export function Services() {
   )
 }
 
-// 5.
-
-// 6. WHY WORK WITH US
+// 5. WHY WORK WITH US
 export function WhyChooseUs() {
   const reasons = [
     {
@@ -476,7 +474,7 @@ export function GlobalMarket() {
           <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
             Connecting Businesses Across Global Markets
           </h2>
-          <p className='text-gray-600 mt-6 leading-8 text-lg md:text-xl'>
+          <p className='text-gray-600 mt-6 leading-8 text-xl md:text-2xl'>
             We welcome inquiries from international importers, wholesalers,
             distributors, manufacturers and sourcing partners. Our goal is to
             develop reliable business relationships across borders.
@@ -488,19 +486,16 @@ export function GlobalMarket() {
               'Supplier and sourcing partnerships',
               'Cross-border trade opportunities',
             ].map((item) => (
-              <div key={item} className='flex gap-3 items-center'>
-                <CheckCircle2
-                  className='text-green-600 md:h-6 md:w-6'
-                  size={20}
-                />
-                <span className='text-slate-700 md:text-lg'>{item}</span>
+              <div key={item} className='flex items-center gap-3'>
+                <CheckCircle2 className='h-6 w-6 shrink-0 text-green-600 md:h-9 md:w-9' />
+                <span className='text-xl font-medium md:text-2xl'>{item}</span>
               </div>
             ))}
           </div>
 
           <a
             href='#quote'
-            className='inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white px-7 py-4 rounded-lg mt-9'
+            className='inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white px-7 py-4 rounded-lg mt-9 text-xl  md:text-2xl lg:text-4xl '
           >
             Become Our Partner <ArrowRight size={18} />
           </a>
@@ -573,7 +568,7 @@ export function RequestQuote() {
           <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
             Request a Quote
           </h2>
-          <p className='text-gray-600 mt-6 leading-8 text-lg'>
+          <p className='text-gray-600 mt-6 leading-8 text-2xl md:text-4xl leading-14'>
             Interested in our products or sourcing services? Send us your
             requirements. We welcome inquiries from buyers and business partners
             worldwide.
@@ -585,8 +580,8 @@ export function RequestQuote() {
                 <Mail className='text-green-700' />
               </div>
               <div>
-                <p className='text-lg text-gray-500'>Email</p>
-                <p className='font-semibold text-slate-900'>
+                <p className='text-lg md:text-xl text-gray-500'>Email</p>
+                <p className='text-lg md:text-xl font-semibold text-slate-900'>
                   info@abdusimpex.com
                 </p>
               </div>
@@ -597,8 +592,10 @@ export function RequestQuote() {
                 <MapPin className='text-green-700' />
               </div>
               <div>
-                <p className='text-lg text-gray-500'>Location</p>
-                <p className='font-semibold text-slate-900'>Bangladesh</p>
+                <p className='text-lg md:text-xl text-gray-500'>Location</p>
+                <p className='text-lg md:text-xl font-semibold text-slate-900'>
+                  Bangladesh
+                </p>
               </div>
             </div>
           </div>
@@ -610,7 +607,7 @@ export function RequestQuote() {
         >
           <div className='grid sm:grid-cols-2 gap-5'>
             <div>
-              <label className='block text-lg font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
                 Full Name *
               </label>
               <input
@@ -622,7 +619,7 @@ export function RequestQuote() {
             </div>
 
             <div>
-              <label className='block text-lg font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
                 Company Name
               </label>
               <input
@@ -634,7 +631,7 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-lg font-semibold mb-2 text-slate-700'>
+            <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
               Business Email *
             </label>
             <input
@@ -648,7 +645,7 @@ export function RequestQuote() {
 
           <div className='grid sm:grid-cols-2 gap-5'>
             <div>
-              <label className='block text-lg font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
                 Country *
               </label>
               <input
@@ -660,7 +657,7 @@ export function RequestQuote() {
             </div>
 
             <div>
-              <label className='block text-lg font-semibold mb-2 text-slate-700'>
+              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
                 Product *
               </label>
               <select
@@ -679,7 +676,7 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-lg font-semibold mb-2 text-slate-700'>
+            <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
               Required Quantity
             </label>
             <input
@@ -690,7 +687,7 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-lg font-semibold mb-2 text-slate-700'>
+            <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
               Your Requirements *
             </label>
             <textarea
@@ -705,7 +702,7 @@ export function RequestQuote() {
           <button
             type='submit'
             disabled={loading}
-            className='w-full bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white font-bold py-4 rounded-lg flex justify-center items-center gap-2 transition cursor-pointer'
+            className='w-full bg-green-700 hover:bg-green-800 text-xl md:text-2xl disabled:opacity-60 text-white font-bold py-4 rounded-lg flex justify-center items-center gap-2 transition cursor-pointer'
           >
             {loading ? 'Sending...' : 'Send Inquiry'} <Send size={18} />
           </button>
