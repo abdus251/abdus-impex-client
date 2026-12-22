@@ -169,7 +169,7 @@ export function ProductCategories() {
                     </h3>
                   </div>
 
-                  <p className='text-gray-500 text-3xl mt-4'>
+                  <p className='text-gray-500 text-4xl mt-4'>
                     {item.description}
                   </p>
 
@@ -190,7 +190,7 @@ export function ProductCategories() {
 
                   <Link
                     href={item.href}
-                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900 text-3xl'
+                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900 text-4xl'
                   >
                     Explore Category <ArrowRight size={18} />
                   </Link>
@@ -223,7 +223,7 @@ export function About() {
 
         {/* WHO WE ARE */}
         <div>
-          <p className='text-green-600 text-lg font-bold uppercase tracking-widest'>
+          <p className='text-green-600 text-2xl font-bold uppercase tracking-widest'>
             Who We Are
           </p>
 
@@ -231,18 +231,18 @@ export function About() {
             Building Connections Through International Trade
           </h2>
 
-          <p className='text-gray-600 text-lg mt-6 leading-8'>
+          <p className='text-gray-600 text-2xl mt-6 leading-8 '>
             Abdus ImpeX is a startup trading company from Bangladesh,
             established with a vision to connect quality products and reliable
             suppliers with buyers around the world.
           </p>
 
-          <p className='text-gray-600 mt-4 leading-8 text-lg'>
+          <p className='text-gray-600 mt-4 leading-8 text-2xl'>
             Our business focuses on agricultural commodities, textile products,
             international sourcing and import-export opportunities.
           </p>
 
-          <div className='space-y-4 mt-7 text-lg'>
+          <div className='space-y-4 mt-7 text-xl'>
             {[
               'Customer-focused business approach',
               'Responsible sourcing practices',
@@ -294,7 +294,7 @@ export function Services() {
     <section id='services' className='py-24 bg-white'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-600 text-lg font-bold uppercase tracking-widest'>
+          <p className='text-green-600 text-2xl font-bold uppercase tracking-widest'>
             Our Expertise
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
@@ -464,7 +464,7 @@ export function GlobalMarket() {
     <section className='py-24 bg-white'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
             International Presence
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
@@ -558,7 +558,7 @@ export function RequestQuote() {
     <section id='quote' className='py-24 bg-slate-50'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
             Let's Work Together
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
