@@ -79,17 +79,20 @@ export default function Navbar() {
 
   return (
     <header className='sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm print:hidden'>
-      <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-24 lg:h-28 lg:px-8'>
+      <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:h-24 sm:px-6 md:h-28 lg:h-32 lg:px-8'>
         {/* Logo */}
-        <Link href='/' className='flex shrink-0 items-center overflow-visible'>
+        <Link
+          href='/'
+          className='flex shrink-0 items-center self-center leading-none overflow-visible'
+        >
           <Image
             src='/images/abdus-impex-logo.png'
             alt='Abdus ImpeX'
             width={220}
             height={70}
             priority
-            sizes='(max-width: 640px) 200px, (max-width: 1024px) 240px, 240px'
-            className='h-12 w-auto object-contain object-center sm:h-14 md:h-16 lg:h-20'
+            sizes='(max-width: 640px) 180px, (max-width: 1024px) 240px, 280px'
+            className='block h-12 w-auto max-w-[170px] object-contain object-center sm:h-14 sm:max-w-[210px] md:h-18 md:max-w-[250px] lg:h-20 lg:max-w-[280px]'
           />
         </Link>
 
