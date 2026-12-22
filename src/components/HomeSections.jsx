@@ -176,7 +176,7 @@ export function ProductCategories() {
                     {item.items.map((product) => (
                       <li
                         key={product}
-                        className='flex items-center gap-2 text-3xl text-slate-700'
+                        className='flex items-center gap-2 text-xl md:text-3xl text-slate-700'
                       >
                         <CheckCircle2
                           size={16}
@@ -300,16 +300,16 @@ export function About() {
             international sourcing and import-export opportunities.
           </p>
 
-          <div className='space-y-4 mt-7 text-xl md:text-2xl'>
+          <div className='space-y-4 mt-7 text-xl md:text-3xl '>
             {[
               'Customer-focused business approach',
               'Responsible sourcing practices',
               'Long-term global trade relationships',
             ].map((item) => (
-              <div key={item} className='flex gap-3 items-center'>
+              <div key={item} className='flex gap-3 items-center '>
                 <CheckCircle2
-                  className='text-green-600 md:h-6 md:w-6'
-                  size={21}
+                  size={16}
+                  className='text-green-600 shrink-0 md:h-5 md:w-5'
                 />
                 <span className='text-slate-700'>{item}</span>
               </div>
@@ -380,7 +380,7 @@ export function Services() {
                 <h3 className='text-4xl md:text-5xl font-bold mt-7 text-slate-900'>
                   {service.title}
                 </h3>
-                <p className='text-gray-500 mt-4 leading-7 text-lg md:text-xl'>
+                <p className='text-gray-500 mt-4 leading-7 md:leading-14 text-2xl md:text-4xl'>
                   {service.description}
                 </p>
                 <a
@@ -429,13 +429,13 @@ export function WhyChooseUs() {
     <section className='py-24 bg-slate-950 text-white'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-400 font-bold uppercase tracking-widest text-lg md:text-2xl'>
+          <p className='text-green-400 text-2xl md:text-4xl font-bold uppercase tracking-widest'>
             Our Commitment
           </p>
           <h2 className='text-3xl md:text-5xl font-bold mt-3'>
             Why Work With Abdus ImpeX?
           </h2>
-          <p className='text-gray-400 mt-4 text-lg md:text-xl'>
+          <p className='text-gray-400 mt-4 text-2xl md:text-4xl'>
             Building trade relationships through trust and commitment.
           </p>
         </div>
@@ -452,7 +452,7 @@ export function WhyChooseUs() {
                 <h3 className='text-4xl md:text-5xl font-bold mt-6'>
                   {reason.title}
                 </h3>
-                <p className='text-gray-400 mt-4 leading-7 text-lg md:text-xl'>
+                <p className='text-gray-400 mt-4 leading-7 md:leading-14 text-2xl md:text-4xl'>
                   {reason.text}
                 </p>
               </div>
