@@ -340,16 +340,15 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Right Group */}
-        <div className='flex shrink-0 items-center gap-2 xl:hidden'>
+        <div className='flex shrink-0 items-center gap-2.5 xl:hidden'>
           <a
             href={WHATSAPP_URL}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100'
+            aria-label='Chat on WhatsApp'
+            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 transition hover:bg-emerald-100 md:h-14 md:w-14'
           >
-            <span className='text-2xl md:text-5xl h-8 md:h-14 w-8 md:w-14 flex items-center justify-center rounded-full  text-emerald-800 transition hover:bg-emerald-200'>
-              💬
-            </span>
+            <span className='text-xl leading-none md:text-2xl'>💬</span>
           </a>
 
           <button
@@ -357,12 +356,12 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className='flex h-12 w-12 md:h-18 md:w-18 shrink-0 items-center justify-center rounded-md border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100'
+            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100 md:h-14 md:w-14'
           >
             {isOpen ? (
-              <Xmark className='h-6 w-6 md:h-14 md:w-14' />
+              <Xmark className='h-6 w-6 md:h-7 md:w-7' />
             ) : (
-              <ListUl className='h-6 w-6 md:h-14 md:w-14' />
+              <ListUl className='h-6 w-6 md:h-7 md:w-7' />
             )}
           </button>
         </div>
@@ -370,7 +369,8 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className='max-h-[80vh] overflow-y-auto border-t border-gray-100 bg-white px-5 pt-3 pb-6 shadow-lg lg:hidden'>
+        <div className='max-h-[80vh] overflow-y-auto border-t border-gray-100 bg-white px-5 pt-3 pb-6 shadow-lg xl:hidden'>
+          {' '}
           <div className='flex flex-col'>
             {navLinks.map((link) =>
               link.submenus ? (
