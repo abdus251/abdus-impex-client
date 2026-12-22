@@ -79,7 +79,7 @@ export default function Navbar() {
 
   return (
     <header className='print:hidden sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
-      <nav className='mx-auto flex h-20 md:h-24 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
+      <nav className='mx-auto flex h-20 md:h-28 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
         <Link href='/' className='flex shrink-0 items-center'>
           <Image
