@@ -129,11 +129,11 @@ export function ProductCategories() {
     <section className='py-24 bg-white' id='categories'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-4xl'>
             What We Offer
           </p>
 
-          <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
+          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-3'>
             Our Product Categories
           </h2>
 
@@ -227,7 +227,7 @@ export function About() {
             Who We Are
           </p>
 
-          <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4 leading-tight'>
+          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4 leading-tight'>
             Building Connections Through International Trade
           </h2>
 
@@ -297,7 +297,7 @@ export function Services() {
           <p className='text-green-600 text-2xl font-bold uppercase tracking-widest'>
             Our Expertise
           </p>
-          <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
+          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-3'>
             Our Business Services
           </h2>
         </div>
@@ -346,11 +346,11 @@ export function FeaturedProducts({ products = [] }) {
       <div className='max-w-7xl mx-auto px-6'>
         <div className='flex flex-wrap justify-between items-end gap-5 mb-12'>
           <div>
-            <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
+            <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-4xl'>
               Our Catalogue
             </p>
 
-            <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-3'>
+            <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-3'>
               Featured Products
             </h2>
 
@@ -428,7 +428,7 @@ export function WhyChooseUs() {
           <p className='text-green-400 font-bold uppercase tracking-widest text-lg'>
             Our Commitment
           </p>
-          <h2 className='text-3xl md:text-4xl font-bold mt-3'>
+          <h2 className='text-3xl md:text-5xl font-bold mt-3'>
             Why Work With Abdus ImpeX?
           </h2>
           <p className='text-gray-400 mt-4 text-lg'>
@@ -464,10 +464,10 @@ export function GlobalMarket() {
     <section className='py-24 bg-white'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-4xl'>
             International Presence
           </p>
-          <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
+          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
             Connecting Businesses Across Global Markets
           </h2>
           <p className='text-gray-600 mt-6 leading-8 text-lg md:text-xl'>
@@ -558,10 +558,10 @@ export function RequestQuote() {
     <section id='quote' className='py-24 bg-slate-50'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-4xl'>
             Let's Work Together
           </p>
-          <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
+          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
             Request a Quote
           </h2>
           <p className='text-gray-600 mt-6 leading-8 text-lg'>
