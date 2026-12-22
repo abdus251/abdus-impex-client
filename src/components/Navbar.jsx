@@ -79,7 +79,6 @@ export default function Navbar() {
 
   return (
     <header className='print:hidden sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
-      <div className='box-border border-0 p-2  bg-[#D4A63C] text-sm text-neutral-100'></div>
       <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
         <Link href='/' className='flex shrink-0 items-center'>
@@ -90,12 +89,12 @@ export default function Navbar() {
             height={70}
             priority
             sizes='(max-width: 640px) 200px, (max-width: 1024px) 300px, 240px'
-            className='h-12 w-auto object-contain sm:h-14 lg:h-16'
+            className='h-12 w-auto object-contain sm:h-14 lg:h-16 pt-8'
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className='hidden items-center justify-center gap-6 lg:flex xl:gap-8'>
+        <div className='hidden items-center justify-center gap-6 xl:flex xl:gap-8'>
           {navLinks.map((link) =>
             link.submenus ? (
               <div
@@ -282,7 +281,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Actions */}
-        <div className='hidden shrink-0 items-center gap-3 lg:flex xl:gap-4'>
+        <div className='hidden shrink-0 items-center gap-3 xl:flex xl:gap-4'>
           <a
             href={WHATSAPP_URL}
             target='_blank'
@@ -338,7 +337,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Right Group */}
-        <div className='flex shrink-0 items-center gap-2 lg:hidden'>
+        <div className='flex shrink-0 items-center gap-2 xl:hidden'>
           <a
             href={WHATSAPP_URL}
             target='_blank'

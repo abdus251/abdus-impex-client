@@ -52,7 +52,7 @@ export function Hero() {
             <span className='text-green-400 '> to the World </span>
             Through Global Trade
           </motion.h1>
-          <p className='text-gray-300 text-lg md:text-4xl lg:text-6xl mt-6 leading-10 max-w-2xl'>
+          <p className='text-gray-300 text-lg md:text-4xl mt-6 leading-10 max-w-2xl'>
             Abdus ImpeX is an emerging international trading company focused on
             agricultural products, textiles and reliable global sourcing
             solutions.
