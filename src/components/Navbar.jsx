@@ -79,7 +79,7 @@ export default function Navbar() {
 
   return (
     <header className='print:hidden sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm'>
-      <nav className='mx-auto flex h-20 md:h-28 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
+      <nav className='mx-auto flex h-20 md:h-24 lg:h-8 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
         {/* Logo */}
         <Link href='/' className='flex shrink-0 items-center'>
           <Image
@@ -89,7 +89,7 @@ export default function Navbar() {
             height={70}
             priority
             sizes='(max-width: 640px) 200px, (max-width: 1024px) 300px, 240px'
-            className='h-14 w-auto object-contain  md:h-16 lg:h-20 pt-8'
+            className='h-12 sm:h-14 md:h-18 lg:h-20 w-auto object-contain  '
           />
         </Link>
 
