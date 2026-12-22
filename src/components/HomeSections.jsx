@@ -129,7 +129,7 @@ export function ProductCategories() {
     <section className='py-24 bg-white' id='categories'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
             What We Offer
           </p>
 
@@ -169,7 +169,7 @@ export function ProductCategories() {
                     </h3>
                   </div>
 
-                  <p className='text-gray-500 text-2xl mt-4'>
+                  <p className='text-gray-500 text-3xl mt-4'>
                     {item.description}
                   </p>
 
@@ -177,7 +177,7 @@ export function ProductCategories() {
                     {item.items.map((product) => (
                       <li
                         key={product}
-                        className='flex items-center gap-2 text-lg text-slate-700'
+                        className='flex items-center gap-2 text-3xl text-slate-700'
                       >
                         <CheckCircle2
                           size={16}
@@ -190,7 +190,7 @@ export function ProductCategories() {
 
                   <Link
                     href={item.href}
-                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900 text-xl'
+                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900 text-3xl'
                   >
                     Explore Category <ArrowRight size={18} />
                   </Link>
@@ -346,7 +346,7 @@ export function FeaturedProducts({ products = [] }) {
       <div className='max-w-7xl mx-auto px-6'>
         <div className='flex flex-wrap justify-between items-end gap-5 mb-12'>
           <div>
-            <p className='text-green-600 font-bold uppercase tracking-widest text-lg'>
+            <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
               Our Catalogue
             </p>
 
@@ -354,14 +354,14 @@ export function FeaturedProducts({ products = [] }) {
               Featured Products
             </h2>
 
-            <p className='text-gray-500 mt-4 text-lg'>
+            <p className='text-gray-500 mt-4 text-3xl'>
               Explore our available products and sourcing opportunities.
             </p>
           </div>
 
           <Link
             href='/products'
-            className='text-green-700 font-semibold text-xl flex items-center gap-2 hover:text-green-900'
+            className='text-green-700 font-semibold text-3xl flex items-center gap-2 hover:text-green-900'
           >
             View All Products <ArrowRight size={18} />
           </Link>
