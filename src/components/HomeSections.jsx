@@ -61,14 +61,14 @@ export function Hero() {
           <div className='flex flex-wrap gap-4 mt-9'>
             <a
               href='#products'
-              className='bg-green-600 hover:bg-green-700 px-7 py-4 rounded-lg font-semibold flex items-center gap-2 text-lg md:text-xl lg:text-2xl'
+              className='bg-green-600 hover:bg-green-700 px-7 py-4 rounded-lg font-semibold flex items-center gap-2 text-lg  md:text-4xl lg:text-2xl'
             >
               Explore Products <ArrowRight size={19} />
             </a>
 
             <a
               href='#quote'
-              className='border border-white/50 hover:bg-white text-lg md:text-xl lg:text-2xl hover:text-slate-950 px-7 py-4 rounded-lg font-semibold'
+              className='border border-white/50 hover:bg-white text-lg  md:text-4xl lg:text-2xl hover:text-slate-950 px-7 py-4 rounded-lg font-semibold'
             >
               Request a Quote
             </a>
@@ -77,19 +77,19 @@ export function Hero() {
           <div className='grid grid-cols-3 gap-6 max-w-lg mt-16 border-t border-white/20 pt-8'>
             <div>
               <h3 className='text-2xl font-bold text-green-400'>Global</h3>
-              <p className='text-gray-400 text-lg md:text-xl lg:text-2xl mt-1'>
+              <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
                 Market Focus
               </p>
             </div>
             <div>
               <h3 className='text-2xl font-bold text-green-400'>2+</h3>
-              <p className='text-gray-400 text-lg md:text-xl lg:text-2xl mt-1'>
+              <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
                 Product Sectors
               </p>
             </div>
             <div>
               <h3 className='text-2xl font-bold text-green-400'>B2B</h3>
-              <p className='text-gray-400 text-lg md:text-xl lg:text-2xl mt-1'>
+              <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
                 Trade Solutions
               </p>
             </div>
