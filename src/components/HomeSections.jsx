@@ -129,7 +129,7 @@ export function ProductCategories() {
     <section className='py-24 bg-white' id='categories'>
       <div className='max-w-7xl mx-auto px-6'>
         <div className='text-center mb-14'>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
             What We Offer
           </p>
 
@@ -346,7 +346,7 @@ export function FeaturedProducts({ products = [] }) {
       <div className='max-w-7xl mx-auto px-6'>
         <div className='flex flex-wrap justify-between items-end gap-5 mb-12'>
           <div>
-            <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
+            <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
               Our Catalogue
             </p>
 
@@ -464,13 +464,13 @@ export function GlobalMarket() {
     <section className='py-24 bg-white'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
             International Presence
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
             Connecting Businesses Across Global Markets
           </h2>
-          <p className='text-gray-600 mt-6 leading-8 text-lg'>
+          <p className='text-gray-600 mt-6 leading-8 text-lg md:text-xl'>
             We welcome inquiries from international importers, wholesalers,
             distributors, manufacturers and sourcing partners. Our goal is to
             develop reliable business relationships across borders.
@@ -558,7 +558,7 @@ export function RequestQuote() {
     <section id='quote' className='py-24 bg-slate-50'>
       <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl'>
+          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-3xl'>
             Let's Work Together
           </p>
           <h2 className='text-3xl md:text-4xl font-bold text-slate-900 mt-4'>
