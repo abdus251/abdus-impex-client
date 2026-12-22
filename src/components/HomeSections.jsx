@@ -76,19 +76,19 @@ export function Hero() {
 
           <div className='grid grid-cols-3 gap-6 max-w-lg mt-16 border-t border-white/20 pt-8'>
             <div>
-              <h3 className='text-2xl font-bold text-green-400'>Global</h3>
+              <h3 className='text-4xl font-bold text-green-400'>Global</h3>
               <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
                 Market Focus
               </p>
             </div>
             <div>
-              <h3 className='text-2xl font-bold text-green-400'>2+</h3>
+              <h3 className='text-4xl font-bold text-green-400'>2+</h3>
               <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
                 Product Sectors
               </p>
             </div>
             <div>
-              <h3 className='text-2xl font-bold text-green-400'>B2B</h3>
+              <h3 className='text-4xl font-bold text-green-400'>B2B</h3>
               <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
                 Trade Solutions
               </p>
@@ -316,7 +316,7 @@ export function Services() {
                     size={30}
                   />
                 </div>
-                <h3 className='text-2xl font-bold mt-7 text-slate-900'>
+                <h3 className='text-4xl font-bold mt-7 text-slate-900'>
                   {service.title}
                 </h3>
                 <p className='text-gray-500 mt-4 leading-7 text-lg'>
@@ -373,7 +373,7 @@ export function FeaturedProducts({ products = [] }) {
           <div className='rounded-2xl border border-gray-200 bg-white p-12 text-center'>
             <Package size={40} className='mx-auto text-gray-400' />
 
-            <h3 className='text-2xl font-bold text-slate-900 mt-4'>
+            <h3 className='text-4xl font-bold text-slate-900 mt-4'>
               Products Coming Soon
             </h3>
 
@@ -445,7 +445,7 @@ export function WhyChooseUs() {
                 className='border border-white/10 bg-white/5 rounded-xl p-7 hover:bg-white/10 transition'
               >
                 <Icon className='text-green-400' size={36} />
-                <h3 className='text-2xl font-bold mt-6'>{reason.title}</h3>
+                <h3 className='text-4xl font-bold mt-6'>{reason.title}</h3>
                 <p className='text-gray-400 mt-4 leading-7 text-lg'>
                   {reason.text}
                 </p>
