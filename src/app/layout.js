@@ -96,7 +96,18 @@ export default function RootLayout({ children }) {
       data-theme='dark'
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className='min-h-full flex flex-col'>
+      <body className='min-h-full flex flex-col overflow-x-hidden text-base'>
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+        <Navbar />
+        <main className='flex-1'>{children}</main>
+        <Footer />
+      </body>
+      {/* <body className='min-h-full flex flex-col'>
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{
@@ -106,7 +117,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main>{children}</main>
         <Footer />
-      </body>
+      </body> */}
     </html>
   )
 }
