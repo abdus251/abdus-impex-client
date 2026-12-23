@@ -66,7 +66,7 @@ export default function Footer() {
                   </span>
                 </h2>
 
-                <p className='mt-4 max-w-lg text-lg leading-7 text-blue-100/75 md:text-base'>
+                <p className='mt-4 max-w-lg text-lg md:text-4xl leading-10 md:leading-12 text-blue-100/75'>
                   Looking for reliable agricultural and textile sourcing from
                   Bangladesh? Let's discuss your next business opportunity.
                 </p>
@@ -75,13 +75,13 @@ export default function Footer() {
               <div className='lg:justify-self-end'>
                 <Link
                   href='/request-quote'
-                  className='group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-7 py-4 text-lg font-bold text-[#0b2745] shadow-xl shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:bg-sky-100 sm:w-auto'
+                  className='group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-7 py-4 text-lg md:text-2xl font-bold text-[#0b2745] shadow-xl shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:bg-sky-100 sm:w-auto'
                 >
                   Request a Business Quote
                   <ArrowRight className='h-5 w-5 transition-transform duration-300 group-hover:translate-x-1' />
                 </Link>
 
-                <p className='mt-4 text-center text-md text-blue-100/60 lg:text-left'>
+                <p className='mt-4 text-center text-lg md:text-4xl text-blue-100/60 lg:text-left'>
                   Tell us what you need. We'll discuss your requirements.
                 </p>
               </div>
@@ -107,7 +107,7 @@ export default function Footer() {
             />
           </Link>
 
-          <p className='mt-7 max-w-sm text-lg leading-7 text-slate-400'>
+          <p className='mt-7 max-w-sm text-lg md:text-2xl lg:text-4xl leading-10 md:leading-12 text-slate-400'>
             Abdus ImpeX is a Bangladesh-based international trading business
             focused on agricultural and textile products. We connect global
             buyers with sourcing opportunities and professional trade support.
@@ -155,9 +155,12 @@ export default function Footer() {
           <ul className='space-y-4'>
             {quickLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} className={`${linkStyle} !text-lg`}>
-                  <span className='h-1.5 w-1.5 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
-                  {link.name}
+                <Link
+                  href={link.href}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-2xl lg:!text-4xl`}
+                >
+                  <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
+                  <span>{link.name}</span>
                 </Link>
               </li>
             ))}
@@ -172,11 +175,14 @@ export default function Footer() {
           </h3>
 
           <ul className='space-y-4'>
-            {productLinks.map((link) => (
+            {quickLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} className={`${linkStyle} !text-lg`}>
-                  <span className='h-1.5 w-1.5 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
-                  {link.name}
+                <Link
+                  href={link.href}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-2xl lg:!text-4xl`}
+                >
+                  <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
+                  <span>{link.name}</span>
                 </Link>
               </li>
             ))}
@@ -188,10 +194,14 @@ export default function Footer() {
           </h3>
 
           <ul className='space-y-4'>
-            {buyerLinks.map((link) => (
+            {quickLinks.map((link) => (
               <li key={link.name}>
-                <Link href={link.href} className={`${linkStyle} !text-lg`}>
-                  {link.name}
+                <Link
+                  href={link.href}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-2xl lg:!text-4xl`}
+                >
+                  <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
+                  <span>{link.name}</span>
                 </Link>
               </li>
             ))}

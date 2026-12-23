@@ -36,9 +36,9 @@ export function Hero() {
 
       <div className='absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-transparent' />
 
-      <div className='relative max-w-7xl mx-auto px-6 py-28 w-full'>
+      <div className='relative max-w-7xl mx-auto px-6 py-12 sm:py-16 md:py-20 xl:py-28 w-full'>
         <div className='max-w-3xl'>
-          <span className='text-green-400 font-semibold uppercase tracking-[3px] text-xl md:text-2xl lg:3xl'>
+          <span className='text-green-400 font-semibold uppercase tracking-[3px] text-xl md:text-3xl lg:4xl'>
             Export • Import • Global Sourcing
           </span>
 
@@ -52,7 +52,7 @@ export function Hero() {
             <span className='text-green-400 '> to the World </span>
             Through Global Trade
           </motion.h1>
-          <p className='text-gray-300 text-lg md:text-4xl mt-6 leading-10 md:leading-16 max-w-2xl'>
+          <p className='text-gray-300 text-lg md:text-4xl leading-10 md:leading-12 mt-6 max-w-2xl'>
             Abdus ImpeX is an emerging international trading company focused on
             agricultural products, textiles and reliable global sourcing
             solutions.
@@ -77,19 +77,19 @@ export function Hero() {
           <div className='grid grid-cols-3 gap-6 max-w-lg mt-16 border-t border-white/20 pt-8'>
             <div>
               <h3 className='text-4xl font-bold text-green-400'>Global</h3>
-              <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
+              <p className='text-gray-400 text-lg md:text-3xl lg:text-4xl mt-1'>
                 Market Focus
               </p>
             </div>
             <div>
               <h3 className='text-4xl font-bold text-green-400'>2+</h3>
-              <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
+              <p className='text-gray-400 text-lg md:text-3xl lg:text-4xl mt-1'>
                 Product Sectors
               </p>
             </div>
             <div>
               <h3 className='text-4xl font-bold text-green-400'>B2B</h3>
-              <p className='text-gray-400 text-lg  md:text-4xl lg:text-2xl mt-1'>
+              <p className='text-gray-400 text-lg md:text-3xl lg:text-4xl mt-1'>
                 Trade Solutions
               </p>
             </div>
@@ -137,7 +137,7 @@ export function ProductCategories() {
             Our Product Categories
           </h2>
 
-          <p className='text-gray-500 mt-4 text-3xl max-w-2xl mx-auto'>
+          <p className='text-gray-500 mt-4 text-lg md:text-4xl max-w-2xl mx-auto'>
             Quality-focused sourcing across key industries.
           </p>
         </div>
@@ -168,7 +168,7 @@ export function ProductCategories() {
                     </h3>
                   </div>
 
-                  <p className='text-gray-500 text-2xl md:text-4xl mt-4'>
+                  <p className='text-gray-500 text-lg md:text-4xl leading-10 md:leading-12 mt-4'>
                     {item.description}
                   </p>
 
@@ -220,7 +220,7 @@ export function FeaturedProducts({ products = [] }) {
               Featured Products
             </h2>
 
-            <p className='text-gray-500 mt-4 text-2xl md:text-4xl'>
+            <p className='text-gray-500 mt-4 text-lg md:text-4xl leading-10 md:leading-12'>
               Explore our available products and sourcing opportunities.
             </p>
           </div>
@@ -377,7 +377,7 @@ export function Services() {
                     size={30}
                   />
                 </div>
-                <h3 className='text-4xl md:text-5xl font-bold mt-7 text-slate-900'>
+                <h3 className='text-2xl md:text-4xl font-bold mt-7 text-slate-900'>
                   {service.title}
                 </h3>
                 <p className='text-gray-500 mt-4 leading-7 md:leading-14 text-2xl md:text-4xl'>
@@ -387,7 +387,8 @@ export function Services() {
                   href='#quote'
                   className='text-green-700 text-2xl md:text-4xl font-semibold inline-flex items-center gap-2 mt-6'
                 >
-                  Learn More <ArrowRight size={17} />
+                  Learn More{' '}
+                  <ArrowRight size={17} className='h-6 w-6 md:h-12' />
                 </a>
               </div>
             )
@@ -433,7 +434,7 @@ export function WhyChooseUs() {
           <h2 className='text-3xl md:text-5xl font-bold mt-3'>
             Why Work With Abdus ImpeX?
           </h2>
-          <p className='text-gray-400 mt-4 text-2xl md:text-4xl'>
+          <p className='text-gray-400 mt-4 text-lg md:text-4xl leading-10 md:leading-12'>
             Building trade relationships through trust and commitment.
           </p>
         </div>
@@ -474,7 +475,7 @@ export function GlobalMarket() {
           <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
             Connecting Businesses Across Global Markets
           </h2>
-          <p className='text-gray-600 mt-6 leading-8 text-xl md:text-2xl'>
+          <p className='text-gray-600 mt-6 text-lg md:text-4xl leading-10 md:leading-12'>
             We welcome inquiries from international importers, wholesalers,
             distributors, manufacturers and sourcing partners. Our goal is to
             develop reliable business relationships across borders.
@@ -488,7 +489,9 @@ export function GlobalMarket() {
             ].map((item) => (
               <div key={item} className='flex items-center gap-3'>
                 <CheckCircle2 className='h-6 w-6 shrink-0 text-green-600 md:h-9 md:w-9' />
-                <span className='text-xl font-medium md:text-2xl'>{item}</span>
+                <span className='text-lg md:text-4xl  font-medium '>
+                  {item}
+                </span>
               </div>
             ))}
           </div>
