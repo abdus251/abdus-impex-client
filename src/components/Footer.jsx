@@ -66,7 +66,7 @@ export default function Footer() {
                   </span>
                 </h2>
 
-                <p className='mt-4 max-w-lg text-lg md:text-4xl leading-10 md:leading-12 text-blue-100/75'>
+                <p className='mt-4 max-w-lg text-lg md:text-xl leading-6 text-blue-100/75'>
                   Looking for reliable agricultural and textile sourcing from
                   Bangladesh? Let's discuss your next business opportunity.
                 </p>
@@ -81,7 +81,7 @@ export default function Footer() {
                   <ArrowRight className='h-5 w-5 transition-transform duration-300 group-hover:translate-x-1' />
                 </Link>
 
-                <p className='mt-4 text-center text-lg md:text-4xl text-blue-100/60 lg:text-left'>
+                <p className='mt-4 text-center text-lg md:text-xl text-blue-100/60 lg:text-left'>
                   Tell us what you need. We'll discuss your requirements.
                 </p>
               </div>
@@ -107,7 +107,7 @@ export default function Footer() {
             />
           </Link>
 
-          <p className='mt-7 max-w-sm text-lg md:text-4xl leading-10 md:leading-12 text-slate-400'>
+          <p className='mt-7 max-w-sm text-[16px] md:text-xl leading-8 text-slate-400'>
             Abdus ImpeX is a Bangladesh-based international trading business
             focused on agricultural and textile products. We connect global
             buyers with sourcing opportunities and professional trade support.
@@ -157,7 +157,7 @@ export default function Footer() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-4xl`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-base`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
@@ -179,7 +179,7 @@ export default function Footer() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-4xl`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-base`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
@@ -198,7 +198,7 @@ export default function Footer() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-4xl`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-sm md:!text-base`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>

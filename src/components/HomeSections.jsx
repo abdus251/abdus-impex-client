@@ -38,7 +38,7 @@ export function Hero() {
 
       <div className='relative max-w-7xl mx-auto px-6 py-12 sm:py-16 md:py-20 xl:py-28 w-full'>
         <div className='max-w-3xl'>
-          <span className='text-green-400 font-semibold uppercase tracking-[3px] text-xl md:text-3xl lg:4xl'>
+          <span className='text-green-400 font-semibold uppercase tracking-[3px] text- md:text-3xl lg:4xl'>
             Export • Import • Global Sourcing
           </span>
 
