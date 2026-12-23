@@ -107,7 +107,7 @@ export default function Footer() {
             />
           </Link>
 
-          <p className='mt-7 max-w-sm text-lg md:text-2xl lg:text-4xl leading-10 md:leading-12 text-slate-400'>
+          <p className='mt-7 max-w-sm text-lg md:text-4xl leading-10 md:leading-12 text-slate-400'>
             Abdus ImpeX is a Bangladesh-based international trading business
             focused on agricultural and textile products. We connect global
             buyers with sourcing opportunities and professional trade support.
@@ -157,7 +157,7 @@ export default function Footer() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-2xl lg:!text-4xl`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-4xl`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
@@ -179,7 +179,7 @@ export default function Footer() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-2xl lg:!text-4xl`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-4xl`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
@@ -198,7 +198,7 @@ export default function Footer() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-2xl lg:!text-4xl`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-4xl`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
