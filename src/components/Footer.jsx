@@ -175,11 +175,11 @@ export default function Footer() {
           </h3>
 
           <ul className='space-y-4'>
-            {quickLinks.map((link) => (
+            {productLinks.map((link) => (
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-lg md:!text-base`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-base`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
@@ -194,11 +194,11 @@ export default function Footer() {
           </h3>
 
           <ul className='space-y-4'>
-            {quickLinks.map((link) => (
+            {buyerLinks.map((link) => (
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-sm md:!text-base`}
+                  className={`group inline-flex items-center gap-2 ${linkStyle} !text-base`}
                 >
                   <span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A63C] opacity-0 transition-opacity group-hover:opacity-100' />
                   <span>{link.name}</span>
