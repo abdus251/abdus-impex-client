@@ -107,7 +107,7 @@ export default function Footer() {
             />
           </Link>
 
-          <p className='mt-7 max-w-sm text-[16px] md:text-xl leading-8 text-slate-400'>
+          <p className=' max-w-sm text-base md:text-lg leading-8 text-slate-400'>
             Abdus ImpeX is a Bangladesh-based international trading business
             focused on agricultural and textile products. We connect global
             buyers with sourcing opportunities and professional trade support.
@@ -224,7 +224,7 @@ export default function Footer() {
                 <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>
                   Location
                 </p>
-                <p className='mt-1 text-lg leading-6 text-slate-200'>
+                <p className='mt-1 text-base leading-6 text-slate-200'>
                   Bangladesh
                 </p>
               </div>
@@ -241,7 +241,7 @@ export default function Footer() {
                 </p>
                 <a
                   href='mailto:info@abdusimpex.com'
-                  className='mt-1 block break-all text-lg text-slate-200 transition-colors hover:text-[#D4A63C]'
+                  className='mt-1 block break-all text-base text-slate-200 transition-colors hover:text-[#D4A63C]'
                 >
                   info@abdusimpex.com
                 </a>
@@ -259,7 +259,7 @@ export default function Footer() {
                 </p>
                 <a
                   href='tel:+8801913475179'
-                  className='mt-1 block text-lg text-slate-200 transition-colors hover:text-[#D4A63C]'
+                  className='mt-1 block text-base text-slate-200 transition-colors hover:text-[#D4A63C]'
                 >
                   +8801913475179
                 </a>
@@ -269,7 +269,7 @@ export default function Footer() {
 
           <Link
             href='/contact'
-            className='group mt-8 inline-flex items-center gap-2 text-lg font-semibold text-[#D4A63C] transition-colors hover:text-[#E5BC62]'
+            className='group mt-8 inline-flex items-center gap-2 text-base font-semibold text-[#D4A63C] transition-colors hover:text-[#E5BC62]'
           >
             Contact Our Team
             <ArrowRight className='h-5 w-5 transition-transform duration-300 group-hover:translate-x-1' />
@@ -280,34 +280,34 @@ export default function Footer() {
       {/* Bottom Footer */}
       <div className='relative border-t border-white/10'>
         <div className='mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-7 text-center md:flex-row lg:px-8'>
-          <p className='text-lg text-slate-400'>
+          <p className='text-base text-slate-400'>
             © {new Date().getFullYear()} Abdus ImpeX. All rights reserved.
           </p>
 
-          <div className='flex flex-wrap justify-center gap-x-7 gap-y-3 text-lg text-slate-300'>
+          <div className='flex flex-wrap justify-center gap-x-7 gap-y-3 text-base text-slate-300'>
             <Link
               href='/privacy-policy'
-              className='transition-colors hover:text-[#D4A63C]'
+              className='transition-colors hover:text-[#D4A63C] text-base text-slate-400'
             >
               Privacy Policy
             </Link>
 
             <Link
               href='/terms-and-conditions'
-              className='transition-colors hover:text-[#D4A63C]'
+              className='transition-colors hover:text-[#D4A63C] text-base text-slate-400'
             >
               Terms & Conditions
             </Link>
 
             <Link
               href='/refund-policy'
-              className='transition-colors hover:text-[#D4A63C]'
+              className='transition-colors hover:text-[#D4A63C] text-base text-slate-400'
             >
               Refund Policy
             </Link>
           </div>
 
-          <p className='flex items-center gap-2 text-lg font-medium text-slate-300'>
+          <p className='flex items-center gap-2 text-base font-medium text-slate-400'>
             <Globe className='h-5 w-5 text-[#D4A63C]' />
             Made in Bangladesh
           </p>
