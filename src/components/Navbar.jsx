@@ -79,7 +79,7 @@ export default function Navbar() {
 
   return (
     <header className='sticky top-0 z-50 w-full border-b border-[#DCE3EC] bg-white shadow-sm print:hidden'>
-      <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:h-24 sm:px-6 md:h-32 lg:h-36 lg:px-8'>
+      <nav className='mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-24 sm:px-6 md:h-28 lg:h-32 lg:px-8 xl:h-24'>
         {/* Logo */}
         <Link
           href='/'
@@ -91,13 +91,13 @@ export default function Navbar() {
             width={220}
             height={70}
             priority
-            sizes='(max-width: 640px) 180px, (max-width: 1024px) 320px, 360px'
-            className='block h-12 w-auto max-w-[170px] object-contain object-center sm:h-14 sm:max-w-[210px] md:h-24 md:max-w-[320px] lg:h-28 lg:max-w-[360px]'
+            sizes='(max-width: 640px) 160px, (max-width: 1024px) 260px, 220px'
+            className='block h-11 w-auto max-w-[155px] object-contain object-center sm:h-14 sm:max-w-[205px] md:h-20 md:max-w-[280px] lg:h-24 lg:max-w-[320px] xl:h-16 xl:max-w-[220px]'
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className='hidden items-center justify-center gap-6 xl:flex xl:gap-8'>
+        <div className='hidden items-center justify-center gap-5 xl:flex xl:gap-7'>
           {navLinks.map((link) =>
             link.submenus ? (
               <div
@@ -120,7 +120,7 @@ export default function Navbar() {
                 </Link>
 
                 {desktopMegaOpen && (
-                  <div className='fixed top-20 left-1/2 z-50 w-[min(1040px,94vw)] -translate-x-1/2 rounded-xl border border-[#DCE3EC] bg-white p-5 shadow-xl'>
+                  <div className='fixed top-20 left-1/2 z-50 w-[min(1040px,94vw)] -translate-x-1/2 rounded-xl border border-[#DCE3EC] bg-white p-5 shadow-xl sm:top-24 md:top-28 lg:top-32 xl:top-24'>
                     <div className='grid grid-cols-12 gap-5'>
                       <div className='col-span-3 border-r border-gray-100 pr-3'>
                         <ul className='space-y-1'>
@@ -291,12 +291,12 @@ export default function Navbar() {
             rel='noopener noreferrer'
             className='inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-emerald-800 transition hover:bg-emerald-100 xl:text-sm'
           >
-            <span className=''>💬</span>
+            <span aria-hidden='true'>💬</span>
             <span>WhatsApp</span>
           </a>
 
           {isPending ? (
-            <span className='animate-pulse text-sm text-gray-400'>
+            <span className='animate-pulse text-sm whitespace-nowrap text-gray-400'>
               Loading...
             </span>
           ) : user ? (
@@ -305,6 +305,7 @@ export default function Navbar() {
                 Hi, {user.name}!
               </span>
               <button
+                type='button'
                 onClick={handleSignOut}
                 className='rounded-md px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:bg-gray-100 hover:text-red-600'
               >
@@ -313,7 +314,7 @@ export default function Navbar() {
               {userDashboardHref && (
                 <Link
                   href={userDashboardHref}
-                  className='flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
+                  className='inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
                 >
                   <Person className='h-4 w-4' />
                   Dashboard
@@ -323,7 +324,7 @@ export default function Navbar() {
           ) : (
             <Link
               href='/auth/signin'
-              className='flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
+              className='inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-gray-700 transition hover:text-[#0B1F3A]'
             >
               <Person className='h-4 w-4' />
               Sign In
@@ -339,29 +340,31 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Right Group */}
-        <div className='flex shrink-0 items-center gap-2.5 xl:hidden'>
+        {/* Mobile / Tablet Right Group */}
+        <div className='flex shrink-0 items-center gap-2 sm:gap-2.5 xl:hidden'>
           <a
             href={WHATSAPP_URL}
             target='_blank'
             rel='noopener noreferrer'
             aria-label='Chat on WhatsApp'
-            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 transition hover:bg-emerald-100 md:h-14 md:w-14'
+            className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 transition hover:bg-emerald-100 sm:h-11 sm:w-11 md:h-12 md:w-12'
           >
-            <span className='text-xl leading-none md:text-2xl'>💬</span>
+            <span className='text-lg leading-none sm:text-xl md:text-2xl'>
+              💬
+            </span>
           </a>
 
           <button
             type='button'
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
-            className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100 md:h-14 md:w-14'
+            className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#DCE3EC] text-gray-800 transition hover:bg-gray-100 sm:h-11 sm:w-11 md:h-12 md:w-12'
           >
             {isOpen ? (
-              <Xmark className='h-6 w-6 md:h-7 md:w-7' />
+              <Xmark className='h-5 w-5 sm:h-6 sm:w-6' />
             ) : (
-              <ListUl className='h-6 w-6 md:h-7 md:w-7' />
+              <ListUl className='h-5 w-5 sm:h-6 sm:w-6' />
             )}
           </button>
         </div>
@@ -369,8 +372,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className='max-h-[80vh] overflow-y-auto border-t border-gray-100 bg-white px-5 pt-3 pb-6 shadow-lg xl:hidden'>
-          {' '}
+        <div className='max-h-[80vh] overflow-y-auto border-t border-gray-100 bg-white px-4 pt-3 pb-6 shadow-lg sm:px-6 xl:hidden'>
           <div className='flex flex-col'>
             {navLinks.map((link) =>
               link.submenus ? (
@@ -379,7 +381,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={closeMenu}
-                      className='text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A]'
+                      className='text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A] sm:text-base'
                     >
                       {link.label}
                     </Link>
@@ -494,7 +496,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={closeMenu}
-                  className='border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A]'
+                  className='border-b border-gray-100 py-3 text-sm font-semibold text-gray-700 transition hover:text-[#0B1F3A] sm:text-base'
                 >
                   {link.label}
                 </Link>
@@ -521,6 +523,7 @@ export default function Navbar() {
                   </Link>
                 )}
                 <button
+                  type='button'
                   onClick={() => {
                     handleSignOut()
                     closeMenu()

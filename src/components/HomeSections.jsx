@@ -12,7 +12,6 @@ import {
   Search,
   Mail,
   MapPin,
-  Phone,
   CheckCircle2,
   Send,
 } from 'lucide-react'
@@ -22,10 +21,11 @@ import Link from 'next/link'
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
 import FeaturedProductsCarousel from './product/FeaturedProductsCarousel'
+
 // 1. HERO SECTION
 export function Hero() {
   return (
-    <section className='relative min-h-[620px] flex items-center bg-slate-950 text-white overflow-hidden'>
+    <section className='relative flex min-h-[540px] items-center overflow-hidden bg-slate-950 text-white sm:min-h-[600px] lg:min-h-[680px]'>
       <div
         className='absolute inset-0 bg-cover bg-center opacity-30'
         style={{
@@ -34,11 +34,11 @@ export function Hero() {
         }}
       />
 
-      <div className='absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-transparent' />
+      <div className='absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/40 md:to-transparent' />
 
-      <div className='relative max-w-7xl mx-auto px-6 py-12 sm:py-16 md:py-20 xl:py-28 w-full'>
+      <div className='relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:py-20 xl:px-8 xl:py-24'>
         <div className='max-w-3xl'>
-          <span className='text-green-400 font-semibold uppercase tracking-[3px] text-base md:text-xl'>
+          <span className='block text-xs font-semibold tracking-[2px] text-green-400 uppercase sm:text-sm md:tracking-[3px] lg:text-base'>
             Export • Import • Global Sourcing
           </span>
 
@@ -46,46 +46,59 @@ export function Hero() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className='text-3xl md:text-5xl font-bold leading-tight mt-6'
+            className='mt-4 text-3xl leading-tight font-bold sm:mt-5 sm:text-4xl md:text-5xl xl:text-6xl'
           >
             Connecting Bangladesh
-            <span className='text-green-400 '> to the World </span>
+            <span className='text-green-400'> to the World </span>
             Through Global Trade
           </motion.h1>
-          <p className='text-gray-300 text-base md:text-lg mt-6 max-w-2xl'>
+
+          <p className='mt-5 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base md:text-lg xl:text-xl'>
             Abdus ImpeX is an emerging international trading company focused on
             agricultural products, textiles and reliable global sourcing
             solutions.
           </p>
 
-          <div className='flex flex-wrap gap-4 mt-9'>
+          <div className='mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4'>
             <a
               href='#products'
-              className='bg-green-600 hover:bg-green-700 px-7 py-4 rounded-lg font-semibold flex items-center gap-2 text-base'
+              className='inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-green-700 sm:px-7 sm:py-4 sm:text-base'
             >
-              Explore Products <ArrowRight size={19} />
+              Explore Products <ArrowRight className='h-4 w-4 sm:h-5 sm:w-5' />
             </a>
 
             <a
               href='#quote'
-              className='border border-white/50 hover:bg-white text-base hover:text-slate-950 px-7 py-4 rounded-lg font-semibold'
+              className='inline-flex items-center justify-center rounded-lg border border-white/50 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-slate-950 sm:px-7 sm:py-4 sm:text-base'
             >
               Request a Quote
             </a>
           </div>
 
-          <div className='grid grid-cols-3 gap-6 max-w-lg mt-16 border-t border-white/20 pt-8'>
+          <div className='mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/20 pt-6 sm:mt-14 sm:gap-6 sm:pt-8'>
             <div>
-              <h3 className='text-lg font-bold text-green-400'>Global</h3>
-              <p className='text-gray-400 text-lg mt-1'>Market Focus</p>
+              <h3 className='text-base font-bold text-green-400 sm:text-lg md:text-xl'>
+                Global
+              </h3>
+              <p className='mt-1 text-xs text-gray-400 sm:text-sm md:text-base'>
+                Market Focus
+              </p>
             </div>
             <div>
-              <h3 className='text-lg font-bold text-green-400'>2+</h3>
-              <p className='text-gray-400 text-lg mt-1'>Product Sectors</p>
+              <h3 className='text-base font-bold text-green-400 sm:text-lg md:text-xl'>
+                2+
+              </h3>
+              <p className='mt-1 text-xs text-gray-400 sm:text-sm md:text-base'>
+                Product Sectors
+              </p>
             </div>
             <div>
-              <h3 className='text-lg font-bold text-green-400'>B2B</h3>
-              <p className='text-gray-400 text-lg mt-1'>Trade Solutions</p>
+              <h3 className='text-base font-bold text-green-400 sm:text-lg md:text-xl'>
+                B2B
+              </h3>
+              <p className='mt-1 text-xs text-gray-400 sm:text-sm md:text-base'>
+                Trade Solutions
+              </p>
             </div>
           </div>
         </div>
@@ -120,70 +133,69 @@ export function ProductCategories() {
   ]
 
   return (
-    <section className=' py-5 md:py-10 bg-white' id='categories'>
-      <div className='max-w-7xl mx-auto px-6'>
-        <div className='text-center mb-14'>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-xl'>
+    <section className='bg-white py-14 sm:py-16 md:py-20' id='categories'>
+      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div className='mb-10 text-center sm:mb-14'>
+          <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
             What We Offer
           </p>
 
-          <h2 className='text-3xl font-bold text-slate-900 mt-3'>
+          <h2 className='mt-2 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl xl:text-5xl'>
             Our Product Categories
           </h2>
 
-          <p className='text-gray-500 mt-4 text-lg md:text-xl max-w-2xl mx-auto'>
+          <p className='mx-auto mt-3 max-w-2xl text-sm text-gray-500 sm:text-base md:text-lg'>
             Quality-focused sourcing across key industries.
           </p>
         </div>
 
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
+        <div className='grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-2'>
           {categories.map((item) => {
             const Icon = item.icon
 
             return (
               <div
                 key={item.title}
-                className='group rounded-2xl overflow-hidden shadow-lg border border-gray-100'
+                className='group overflow-hidden rounded-2xl border border-gray-100 shadow-lg'
               >
-                <div className='h-72 overflow-hidden'>
+                <div className='h-56 overflow-hidden sm:h-64 md:h-72'>
                   <img
                     src={item.image}
                     alt={item.title}
-                    className='w-full h-full object-cover group-hover:scale-105 transition duration-500'
+                    className='h-full w-full object-cover transition duration-500 group-hover:scale-105'
                   />
                 </div>
 
-                {/* Agricultural Products */}
-                <div className='p-8'>
+                <div className='p-5 sm:p-7 md:p-8'>
                   <div className='flex items-center gap-3'>
-                    <Icon className='h-6 w-6 text-green-600' />
-                    <h3 className='text-xl font-bold text-slate-900'>
+                    <Icon className='h-5 w-5 shrink-0 text-green-600 sm:h-6 sm:w-6' />
+                    <h3 className='text-lg font-bold text-slate-900 sm:text-xl md:text-2xl'>
                       {item.title}
                     </h3>
                   </div>
 
-                  <p className='text-gray-500 text-[17px] mt-4'>
+                  <p className='mt-3 text-sm leading-relaxed text-gray-500 sm:text-base'>
                     {item.description}
                   </p>
 
-                  <ul className='grid grid-cols-2 gap-3 mt-6 '>
+                  <ul className='mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'>
                     {item.items.map((product) => (
                       <li
                         key={product}
-                        className='flex items-center gap-2 text-[17px] text-slate-700'
+                        className='flex items-center gap-2 text-sm text-slate-700 sm:text-base'
                       >
                         <CheckCircle2
                           size={16}
-                          className='text-green-600 shrink-0 '
+                          className='shrink-0 text-green-600'
                         />
-                        {product}
+                        <span>{product}</span>
                       </li>
                     ))}
                   </ul>
 
                   <Link
                     href={item.href}
-                    className='inline-flex items-center gap-2 text-green-700 font-semibold mt-7 hover:text-green-900 text-base'
+                    className='mt-6 inline-flex items-center gap-2 text-sm font-semibold text-green-700 transition hover:text-green-900 sm:text-base'
                   >
                     Explore Category <ArrowRight size={18} />
                   </Link>
@@ -197,31 +209,34 @@ export function ProductCategories() {
   )
 }
 
-// 3.FEATURED PRODUCTS
+// 3. FEATURED PRODUCTS
 export function FeaturedProducts({ products = [] }) {
   const safeProducts = Array.isArray(products) ? products : []
 
   return (
-    <section id='products' className='py-24 bg-slate-50'>
-      <div className='max-w-7xl mx-auto px-6'>
-        <div className='flex flex-wrap justify-between items-end gap-5 mb-12'>
+    <section
+      id='products'
+      className='bg-slate-50 py-14 sm:py-16 md:py-20 xl:py-24'
+    >
+      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div className='mb-10 flex flex-col justify-between gap-4 sm:mb-12 md:flex-row md:items-end'>
           <div>
-            <p className='text-green-600 font-bold uppercase tracking-widest text-xl'>
+            <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
               Our Catalogue
             </p>
 
-            <h2 className='text-2xl font-bold text-slate-900 mt-3'>
+            <h2 className='mt-2 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl'>
               Featured Products
             </h2>
 
-            <p className='text-gray-500 mt-4 text-lg md:text-xl leading-10 md:leading-12'>
+            <p className='mt-2 text-sm leading-relaxed text-gray-500 sm:text-base md:text-lg'>
               Explore our available products and sourcing opportunities.
             </p>
           </div>
 
           <Link
             href='/products'
-            className='text-green-700 font-semibold text-lg  flex items-center gap-2 hover:text-green-900'
+            className='inline-flex items-center gap-2 text-sm font-semibold text-green-700 transition hover:text-green-900 sm:text-base md:text-lg'
           >
             View All Products <ArrowRight size={18} />
           </Link>
@@ -230,23 +245,23 @@ export function FeaturedProducts({ products = [] }) {
         {safeProducts.length > 0 ? (
           <FeaturedProductsCarousel products={safeProducts} />
         ) : (
-          <div className='rounded-2xl border border-gray-200 bg-white p-12 text-center'>
+          <div className='rounded-2xl border border-gray-200 bg-white p-8 text-center sm:p-12'>
             <Package size={40} className='mx-auto text-gray-400' />
 
-            <h3 className='text-2xl font-bold text-slate-900 mt-4'>
+            <h3 className='mt-4 text-lg font-bold text-slate-900 sm:text-xl md:text-2xl'>
               Products Coming Soon
             </h3>
 
-            <p className='text-gray-500 mt-2 text-lg'>
+            <p className='mt-2 text-sm text-gray-500 sm:text-base'>
               Our product catalogue is being updated.
             </p>
           </div>
         )}
 
-        <div className='text-center mt-10'>
+        <div className='mt-8 text-center sm:mt-10'>
           <Link
             href='/products'
-            className='inline-flex text-lg items-center gap-2 rounded-lg bg-green-700 px-7 py-3 text-white font-semibold hover:bg-green-800 transition'
+            className='inline-flex items-center gap-2 rounded-lg bg-green-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-800 sm:px-7 sm:py-3.5 sm:text-base'
           >
             Explore Full Catalogue <ArrowRight size={18} />
           </Link>
@@ -256,52 +271,58 @@ export function FeaturedProducts({ products = [] }) {
   )
 }
 
-//  ABOUT SECTION
+// 4. ABOUT SECTION
 export function About() {
   return (
-    <section id='about' className='py-24 bg-slate-50'>
-      <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center'>
-        <div className='relative'>
+    <section
+      id='about'
+      className='bg-slate-50 py-14 sm:py-16 md:py-20 xl:py-24'
+    >
+      <div className='mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:gap-14 lg:px-8'>
+        <div className='relative pb-6 sm:pb-4'>
           <img
             src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000'
             alt='Business professionals working together'
-            className='rounded-2xl w-full h-[440px] object-cover'
+            className='h-[280px] w-full rounded-2xl object-cover sm:h-[360px] md:h-[440px]'
           />
-          <div className='absolute -bottom-5 -right-3 md:-right-5 bg-green-700 text-white p-7 rounded-xl shadow-xl'>
-            <h3 className='text-xl font-bold'>Global</h3>
-            <p className='text-lg mt-1'>Trade Vision</p>
+          <div className='right-3 bottom-0 rounded-xl bg-green-700 px-5 py-4 text-white shadow-xl sm:-right-4 sm:-bottom-5 sm:px-7 sm:py-6 md:absolute'>
+            <h3 className='text-base font-bold sm:text-lg md:text-xl'>
+              Global
+            </h3>
+            <p className='mt-0.5 text-xs text-green-50 sm:text-sm md:text-base'>
+              Trade Vision
+            </p>
           </div>
         </div>
 
-        {/* WHO WE ARE */}
         <div>
-          <p className='text-green-600 text-xl font-bold uppercase tracking-widest'>
+          <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
             Who We Are
           </p>
 
-          <h2 className='text-2xl font-bold text-slate-900 mt-4 leading-tight'>
+          <h2 className='mt-3 text-2xl leading-tight font-bold text-slate-900 sm:text-3xl md:text-4xl'>
             Building Connections Through International Trade
           </h2>
 
-          <p className='text-gray-600 text-lg  mt-6 '>
+          <p className='mt-5 text-sm leading-relaxed text-gray-600 sm:text-base md:text-lg'>
             Abdus ImpeX is a startup trading company from Bangladesh,
             established with a vision to connect quality products and reliable
             suppliers with buyers around the world.
           </p>
 
-          <p className='text-gray-600 mt-4 text-lg '>
+          <p className='mt-4 text-sm leading-relaxed text-gray-600 sm:text-base md:text-lg'>
             Our business focuses on agricultural commodities, textile products,
             international sourcing and import-export opportunities.
           </p>
 
-          <div className='space-y-4 mt-7 text-lg '>
+          <div className='mt-6 space-y-3 text-sm sm:text-base md:text-lg'>
             {[
               'Customer-focused business approach',
               'Responsible sourcing practices',
               'Long-term global trade relationships',
             ].map((item) => (
-              <div key={item} className='flex gap-3 items-center '>
-                <CheckCircle2 size={16} className='text-green-600 shrink-0 ' />
+              <div key={item} className='flex items-center gap-3'>
+                <CheckCircle2 size={18} className='shrink-0 text-green-600' />
                 <span className='text-slate-700'>{item}</span>
               </div>
             ))}
@@ -309,7 +330,7 @@ export function About() {
 
           <a
             href='#quote'
-            className='inline-flex items-center text-lg  gap-2 bg-slate-900 text-white px-7 py-4 rounded-lg mt-9 hover:bg-green-700 transition'
+            className='mt-8 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-green-700 sm:px-7 sm:py-4 sm:text-base'
           >
             Contact Us <ArrowRight size={18} />
           </a>
@@ -319,7 +340,7 @@ export function About() {
   )
 }
 
-// 4. SERVICES SECTION
+// 5. SERVICES SECTION
 export function Services() {
   const services = [
     {
@@ -343,43 +364,45 @@ export function Services() {
   ]
 
   return (
-    <section id='services' className='py-24 bg-white'>
-      <div className='max-w-7xl mx-auto px-6'>
-        <div className='text-center mb-14'>
-          <p className='text-green-600 text-xl font-bold uppercase tracking-widest'>
+    <section
+      id='services'
+      className='bg-white py-14 sm:py-16 md:py-20 xl:py-24'
+    >
+      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div className='mb-10 text-center sm:mb-14'>
+          <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
             Our Expertise
           </p>
-          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-3'>
+          <h2 className='mt-2 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl xl:text-5xl'>
             Our Business Services
           </h2>
         </div>
 
-        <div className='grid md:grid-cols-3 gap-8'>
+        <div className='grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8'>
           {services.map((service) => {
             const Icon = service.icon
             return (
               <div
                 key={service.title}
-                className='p-9 border border-gray-200 rounded-2xl hover:shadow-xl hover:border-green-500 transition group'
+                className='group rounded-2xl border border-gray-200 p-6 transition hover:border-green-500 hover:shadow-xl sm:p-8'
               >
-                <div className='bg-green-50 w-16 h-16 rounded-xl flex items-center justify-center group-hover:bg-green-600 transition'>
+                <div className='flex h-14 w-14 items-center justify-center rounded-xl bg-green-50 transition group-hover:bg-green-600 sm:h-16 sm:w-16'>
                   <Icon
-                    className='text-green-700 group-hover:text-white'
-                    size={30}
+                    className='text-green-700 transition group-hover:text-white'
+                    size={28}
                   />
                 </div>
-                <h3 className='text-2xl md:text-4xl font-bold mt-7 text-slate-900'>
+                <h3 className='mt-6 text-lg font-bold text-slate-900 sm:text-xl md:text-2xl'>
                   {service.title}
                 </h3>
-                <p className='text-gray-500 mt-4 leading-7 md:leading-14 text-2xl md:text-4xl'>
+                <p className='mt-3 text-sm leading-relaxed text-gray-500 sm:text-base'>
                   {service.description}
                 </p>
                 <a
                   href='#quote'
-                  className='text-green-700 text-2xl md:text-4xl font-semibold inline-flex items-center gap-2 mt-6'
+                  className='mt-5 inline-flex items-center gap-2 text-sm font-semibold text-green-700 transition hover:text-green-900 sm:text-base'
                 >
-                  Learn More{' '}
-                  <ArrowRight size={17} className='h-6 w-6 md:h-12' />
+                  Learn More <ArrowRight className='h-4 w-4 sm:h-5 sm:w-5' />
                 </a>
               </div>
             )
@@ -390,7 +413,7 @@ export function Services() {
   )
 }
 
-// 5. WHY WORK WITH US
+// 6. WHY WORK WITH US
 export function WhyChooseUs() {
   const reasons = [
     {
@@ -416,33 +439,33 @@ export function WhyChooseUs() {
   ]
 
   return (
-    <section className='py-24 bg-slate-950 text-white'>
-      <div className='max-w-7xl mx-auto px-6'>
-        <div className='text-center mb-14'>
-          <p className='text-green-400 text-2xl md:text-4xl font-bold uppercase tracking-widest'>
+    <section className='bg-slate-950 py-14 text-white sm:py-16 md:py-20 xl:py-24'>
+      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+        <div className='mb-10 text-center sm:mb-14'>
+          <p className='text-xs font-bold tracking-widest text-green-400 uppercase sm:text-sm md:text-base'>
             Our Commitment
           </p>
-          <h2 className='text-3xl md:text-5xl font-bold mt-3'>
+          <h2 className='mt-2 text-2xl font-bold sm:text-3xl md:text-4xl xl:text-5xl'>
             Why Work With Abdus ImpeX?
           </h2>
-          <p className='text-gray-400 mt-4 text-lg md:text-4xl leading-10 md:leading-12'>
+          <p className='mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base md:text-lg'>
             Building trade relationships through trust and commitment.
           </p>
         </div>
 
-        <div className='grid sm:grid-cols-2 lg:grid-cols-4 gap-7'>
+        <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4'>
           {reasons.map((reason) => {
             const Icon = reason.icon
             return (
               <div
                 key={reason.title}
-                className='border border-white/10 bg-white/5 rounded-xl p-7 hover:bg-white/10 transition'
+                className='rounded-xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10'
               >
-                <Icon className='text-green-400' size={36} />
-                <h3 className='text-4xl md:text-5xl font-bold mt-6'>
+                <Icon className='text-green-400' size={32} />
+                <h3 className='mt-5 text-lg font-bold sm:text-xl'>
                   {reason.title}
                 </h3>
-                <p className='text-gray-400 mt-4 leading-7 md:leading-14 text-2xl md:text-4xl'>
+                <p className='mt-3 text-sm leading-relaxed text-gray-400 sm:text-base'>
                   {reason.text}
                 </p>
               </div>
@@ -457,30 +480,30 @@ export function WhyChooseUs() {
 // 7. GLOBAL MARKET
 export function GlobalMarket() {
   return (
-    <section className='py-24 bg-white'>
-      <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center'>
+    <section className='bg-white py-14 sm:py-16 md:py-20 xl:py-24'>
+      <div className='mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:gap-14 lg:px-8'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-xl'>
+          <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
             International Presence
           </p>
-          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
+          <h2 className='mt-3 text-2xl leading-tight font-bold text-slate-900 sm:text-3xl md:text-4xl xl:text-5xl'>
             Connecting Businesses Across Global Markets
           </h2>
-          <p className='text-gray-600 mt-6 text-lg md:text-xl leading-10 md:leading-12'>
+          <p className='mt-5 text-sm leading-relaxed text-gray-600 sm:text-base md:text-lg'>
             We welcome inquiries from international importers, wholesalers,
             distributors, manufacturers and sourcing partners. Our goal is to
             develop reliable business relationships across borders.
           </p>
 
-          <div className='mt-8 space-y-4'>
+          <div className='mt-6 space-y-3.5'>
             {[
               'International buyer engagement',
               'Supplier and sourcing partnerships',
               'Cross-border trade opportunities',
             ].map((item) => (
               <div key={item} className='flex items-center gap-3'>
-                <CheckCircle2 className='h-6 w-6 shrink-0 text-green-600 md:h-9 md:w-9' />
-                <span className='text-lg md:text-4xl  font-medium '>
+                <CheckCircle2 className='h-5 w-5 shrink-0 text-green-600 sm:h-6 sm:w-6' />
+                <span className='text-sm font-medium text-slate-800 sm:text-base md:text-lg'>
                   {item}
                 </span>
               </div>
@@ -489,7 +512,7 @@ export function GlobalMarket() {
 
           <a
             href='#quote'
-            className='inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white px-7 py-4 rounded-lg mt-9 text-xl  md:text-2xl lg:text-4xl '
+            className='mt-8 inline-flex items-center gap-2 rounded-lg bg-green-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-green-800 sm:px-7 sm:py-4 sm:text-base'
           >
             Become Our Partner <ArrowRight size={18} />
           </a>
@@ -499,16 +522,16 @@ export function GlobalMarket() {
           <img
             src='https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=1000'
             alt='World map and global connections'
-            className='w-full rounded-2xl'
+            className='h-[260px] w-full rounded-2xl object-cover sm:h-[360px] md:h-[420px]'
           />
-          <div className='absolute bottom-5 left-5 right-5 bg-white/95 p-5 rounded-xl shadow-lg'>
+          <div className='right-4 bottom-4 left-4 rounded-xl bg-white/95 p-4 shadow-lg sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:p-5'>
             <div className='flex items-center gap-3'>
-              <Globe2 className='text-green-700' size={30} />
+              <Globe2 className='h-7 w-7 shrink-0 text-green-700' />
               <div>
-                <h3 className='font-bold text-slate-900'>
+                <h3 className='text-sm font-bold text-slate-900 sm:text-base'>
                   Worldwide Trade Vision
                 </h3>
-                <p className='text-lg text-gray-500'>
+                <p className='text-xs text-gray-500 sm:text-sm'>
                   Bangladesh to international markets
                 </p>
               </div>
@@ -533,8 +556,7 @@ export function RequestQuote() {
     const data = Object.fromEntries(formData.entries())
 
     try {
-      const baseUrl =
-        process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || ''
       const res = await fetch(`${baseUrl}/api/quotes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -553,41 +575,44 @@ export function RequestQuote() {
   }
 
   return (
-    <section id='quote' className='py-24 bg-slate-50'>
-      <div className='max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14'>
+    <section
+      id='quote'
+      className='bg-slate-50 py-14 sm:py-16 md:py-20 xl:py-24'
+    >
+      <div className='mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:gap-14 lg:px-8'>
         <div>
-          <p className='text-green-600 font-bold uppercase tracking-widest text-2xl md:text-4xl'>
+          <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
             Let's Work Together
           </p>
-          <h2 className='text-3xl md:text-5xl font-bold text-slate-900 mt-4'>
+          <h2 className='mt-3 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl xl:text-5xl'>
             Request a Quote
           </h2>
-          <p className='text-gray-600 mt-6 leading-8 text-2xl md:text-4xl leading-14'>
+          <p className='mt-4 text-sm leading-relaxed text-gray-600 sm:text-base md:text-lg'>
             Interested in our products or sourcing services? Send us your
             requirements. We welcome inquiries from buyers and business partners
             worldwide.
           </p>
 
-          <div className='space-y-6 mt-10'>
-            <div className='flex gap-4 items-center'>
-              <div className='bg-green-100 p-3 rounded-lg'>
-                <Mail className='text-green-700' />
+          <div className='mt-8 space-y-5'>
+            <div className='flex items-center gap-4'>
+              <div className='rounded-lg bg-green-100 p-3'>
+                <Mail className='h-5 w-5 text-green-700' />
               </div>
               <div>
-                <p className='text-lg md:text-xl text-gray-500'>Email</p>
-                <p className='text-lg md:text-xl font-semibold text-slate-900'>
+                <p className='text-xs text-gray-500 sm:text-sm'>Email</p>
+                <p className='text-sm font-semibold text-slate-900 sm:text-base md:text-lg'>
                   info@abdusimpex.com
                 </p>
               </div>
             </div>
 
-            <div className='flex gap-4 items-center'>
-              <div className='bg-green-100 p-3 rounded-lg'>
-                <MapPin className='text-green-700' />
+            <div className='flex items-center gap-4'>
+              <div className='rounded-lg bg-green-100 p-3'>
+                <MapPin className='h-5 w-5 text-green-700' />
               </div>
               <div>
-                <p className='text-lg md:text-xl text-gray-500'>Location</p>
-                <p className='text-lg md:text-xl font-semibold text-slate-900'>
+                <p className='text-xs text-gray-500 sm:text-sm'>Location</p>
+                <p className='text-sm font-semibold text-slate-900 sm:text-base md:text-lg'>
                   Bangladesh
                 </p>
               </div>
@@ -597,67 +622,67 @@ export function RequestQuote() {
 
         <form
           onSubmit={handleSubmit}
-          className='bg-white p-8 rounded-2xl shadow-lg space-y-5'
+          className='space-y-4 rounded-2xl bg-white p-5 shadow-lg sm:space-y-5 sm:p-8'
         >
-          <div className='grid sm:grid-cols-2 gap-5'>
+          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5'>
             <div>
-              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
                 Full Name *
               </label>
               <input
                 name='name'
                 required
-                className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+                className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
                 placeholder='Your name'
               />
             </div>
 
             <div>
-              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
                 Company Name
               </label>
               <input
                 name='company'
-                className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+                className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
                 placeholder='Company'
               />
             </div>
           </div>
 
           <div>
-            <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+            <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
               Business Email *
             </label>
             <input
               name='email'
               type='email'
               required
-              className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+              className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
               placeholder='example@company.com'
             />
           </div>
 
-          <div className='grid sm:grid-cols-2 gap-5'>
+          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5'>
             <div>
-              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
                 Country *
               </label>
               <input
                 name='country'
                 required
-                className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+                className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
                 placeholder='Your country'
               />
             </div>
 
             <div>
-              <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
                 Product *
               </label>
               <select
                 name='product'
                 required
-                className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+                className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
               >
                 <option value=''>Select Product</option>
                 <option>Agricultural Products</option>
@@ -670,25 +695,25 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+            <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
               Required Quantity
             </label>
             <input
               name='quantity'
-              className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+              className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
               placeholder='e.g. 5,000 KG'
             />
           </div>
 
           <div>
-            <label className='block text-lg md:text-xl font-semibold mb-2 text-slate-700'>
+            <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
               Your Requirements *
             </label>
             <textarea
               name='message'
               required
-              rows='4'
-              className='w-full border rounded-lg p-3 outline-none focus:border-green-600'
+              rows={4}
+              className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
               placeholder='Tell us about your requirements...'
             />
           </div>
@@ -696,7 +721,7 @@ export function RequestQuote() {
           <button
             type='submit'
             disabled={loading}
-            className='w-full bg-green-700 hover:bg-green-800 text-xl md:text-2xl disabled:opacity-60 text-white font-bold py-4 rounded-lg flex justify-center items-center gap-2 transition cursor-pointer'
+            className='flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-green-700 py-3.5 text-base font-bold text-white transition hover:bg-green-800 disabled:opacity-60 sm:py-4 sm:text-lg'
           >
             {loading ? 'Sending...' : 'Send Inquiry'} <Send size={18} />
           </button>
