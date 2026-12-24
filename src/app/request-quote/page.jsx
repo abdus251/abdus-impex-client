@@ -115,8 +115,7 @@ function RequestQuoteContent() {
     }
 
     try {
-      const baseUrl =
-        process.env.NEXT_PUBLIC_API_URL || '${process.env.NEXT_PUBLIC_API_URL}'
+      const baseUrl = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '')
       const res = await fetch(`${baseUrl}/api/quotes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -155,8 +154,8 @@ function RequestQuoteContent() {
       {/* Toast Notification */}
       {toast && (
         <div
-          role='status'
-          aria-live='polite'
+          role={toast.type === 'error' ? 'alert' : 'status'}
+          aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
           className={`fixed right-5 bottom-5 z-50 flex max-w-sm items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg ${
             toast.type === 'success' ? 'bg-emerald-600' : 'bg-red-600'
           }`}
@@ -169,6 +168,7 @@ function RequestQuoteContent() {
           <button
             type='button'
             onClick={() => setToast(null)}
+            aria-label='Close notification'
             className='rounded px-1.5 py-0.5 text-xs text-white/90 hover:bg-white/15'
           >
             ✕

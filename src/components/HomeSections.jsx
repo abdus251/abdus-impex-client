@@ -556,7 +556,7 @@ export function RequestQuote() {
     const data = Object.fromEntries(formData.entries())
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || ''
+      const baseUrl = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '')
       const res = await fetch(`${baseUrl}/api/quotes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -582,7 +582,7 @@ export function RequestQuote() {
       <div className='mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:gap-14 lg:px-8'>
         <div>
           <p className='text-xs font-bold tracking-widest text-green-600 uppercase sm:text-sm md:text-base'>
-            Let's Work Together
+            Let&apos;s Work Together
           </p>
           <h2 className='mt-3 text-2xl font-bold text-slate-900 sm:text-3xl md:text-4xl xl:text-5xl'>
             Request a Quote
@@ -622,15 +622,21 @@ export function RequestQuote() {
 
         <form
           onSubmit={handleSubmit}
+          aria-label='Request a Quote Form'
           className='space-y-4 rounded-2xl bg-white p-5 shadow-lg sm:space-y-5 sm:p-8'
         >
           <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5'>
             <div>
-              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+              <label
+                htmlFor='quote-name'
+                className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+              >
                 Full Name *
               </label>
               <input
+                id='quote-name'
                 name='name'
+                type='text'
                 required
                 className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
                 placeholder='Your name'
@@ -638,11 +644,16 @@ export function RequestQuote() {
             </div>
 
             <div>
-              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+              <label
+                htmlFor='quote-company'
+                className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+              >
                 Company Name
               </label>
               <input
+                id='quote-company'
                 name='company'
+                type='text'
                 className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
                 placeholder='Company'
               />
@@ -650,10 +661,14 @@ export function RequestQuote() {
           </div>
 
           <div>
-            <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+            <label
+              htmlFor='quote-email'
+              className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+            >
               Business Email *
             </label>
             <input
+              id='quote-email'
               name='email'
               type='email'
               required
@@ -664,11 +679,16 @@ export function RequestQuote() {
 
           <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5'>
             <div>
-              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+              <label
+                htmlFor='quote-country'
+                className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+              >
                 Country *
               </label>
               <input
+                id='quote-country'
                 name='country'
+                type='text'
                 required
                 className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
                 placeholder='Your country'
@@ -676,40 +696,56 @@ export function RequestQuote() {
             </div>
 
             <div>
-              <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+              <label
+                htmlFor='quote-product'
+                className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+              >
                 Product *
               </label>
               <select
+                id='quote-product'
                 name='product'
                 required
+                aria-label='Select Product'
                 className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
               >
                 <option value=''>Select Product</option>
-                <option>Agricultural Products</option>
-                <option>Textile Products</option>
-                <option>Import Services</option>
-                <option>Global Sourcing</option>
-                <option>Other</option>
+                <option value='Agricultural Products'>
+                  Agricultural Products
+                </option>
+                <option value='Textile Products'>Textile Products</option>
+                <option value='Import Services'>Import Services</option>
+                <option value='Global Sourcing'>Global Sourcing</option>
+                <option value='Other'>Other</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+            <label
+              htmlFor='quote-quantity'
+              className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+            >
               Required Quantity
             </label>
             <input
+              id='quote-quantity'
               name='quantity'
+              type='text'
               className='w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 outline-none focus:border-green-600 sm:text-base'
               placeholder='e.g. 5,000 KG'
             />
           </div>
 
           <div>
-            <label className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'>
+            <label
+              htmlFor='quote-message'
+              className='mb-1.5 block text-sm font-semibold text-slate-700 sm:text-base'
+            >
               Your Requirements *
             </label>
             <textarea
+              id='quote-message'
               name='message'
               required
               rows={4}
