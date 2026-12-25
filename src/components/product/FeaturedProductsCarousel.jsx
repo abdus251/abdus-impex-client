@@ -84,7 +84,7 @@ export default function FeaturedProductsCarousel({ products = [] }) {
               >
                 <Link
                   href={`/products/${product._id}`}
-                  className='block h-full w-full'
+                  className='relative block h-full w-full'
                 >
                   <Image
                     src={imageSrc || '/images/placeholder.png'}
