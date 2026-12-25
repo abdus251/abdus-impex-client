@@ -94,9 +94,9 @@ export default function RootLayout({ children }) {
       data-scroll-behavior='smooth'
       suppressHydrationWarning
       data-theme='dark'
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark antialiased`}
     >
-      <body className='min-h-full flex flex-col overflow-x-hidden text-base'>
+      <body className='min-h-screen bg-[#071426] flex flex-col overflow-x-clip text-base'>
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{
@@ -104,20 +104,9 @@ export default function RootLayout({ children }) {
           }}
         />
         <Navbar />
-        <main className='flex-1'>{children}</main>
+        <main className='flex-1 bg-white'>{children}</main>
         <Footer />
       </body>
-      {/* <body className='min-h-full flex flex-col'>
-        <script
-          type='application/ld+json'
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-      </body> */}
     </html>
   )
 }

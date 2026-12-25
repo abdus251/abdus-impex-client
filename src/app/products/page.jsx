@@ -43,9 +43,9 @@ function formatLabel(slug = '') {
 }
 
 async function getProducts(filters) {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || ''
+  const baseUrl = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/+$/, '')
   if (!baseUrl) {
-    console.error('Missing NEXT_PUBLIC_API_URL environment variable')
+    console.warn('Missing NEXT_PUBLIC_API_URL environment variable')
     return []
   }
 
@@ -55,14 +55,14 @@ async function getProducts(filters) {
   })
 
   const queryString = params.toString() ? `?${params.toString()}` : ''
+  const url = `${baseUrl}/api/products${queryString}`
 
   try {
-    const res = await fetch(`${baseUrl}/api/products${queryString}`, {
-      cache: 'no-store',
-    })
+    const res = await fetch(url, { cache: 'no-store' })
 
     if (!res.ok) {
-      console.error('Products API Error:', res.status)
+      const errorBody = await res.text().catch(() => '')
+      console.warn('Products API Error:', res.status, url, errorBody)
       return []
     }
 
@@ -74,7 +74,7 @@ async function getProducts(filters) {
         ? data.products
         : []
   } catch (error) {
-    console.error('Failed to fetch products:', error)
+    console.warn('Failed to fetch products:', url, error)
     return []
   }
 }
