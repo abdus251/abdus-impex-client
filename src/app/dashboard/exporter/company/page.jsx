@@ -258,10 +258,12 @@ export default function RegisterCompanyPage() {
                   aria-label='Upload company logo'
                 >
                   {formData.logoPreview ? (
-                    <img
+                    <Image
                       src={formData.logoPreview}
                       alt='Company logo preview'
-                      className='w-full h-full object-cover'
+                      fill
+                      unoptimized
+                      className='object-cover'
                     />
                   ) : (
                     <ArrowUpFromLine className='w-4 h-4 text-zinc-300' />

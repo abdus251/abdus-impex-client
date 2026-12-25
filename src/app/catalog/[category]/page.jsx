@@ -157,12 +157,15 @@ export default async function DynamicCatalogPage({ params }) {
                 >
                   {/* Product Image */}
                   <div className='relative aspect-[4/3] w-full overflow-hidden bg-slate-100 print:h-auto print:aspect-auto print:max-h-64 print:bg-white'>
-                    <img
+                    <Image
                       src={imgSrc}
+                      width={800}
+                      height={600}
                       alt={product.title || 'Export product'}
-                      loading='eager'
+                      loading='lazy'
                       className='h-full w-full object-cover print:max-h-64 print:w-full print:object-contain'
                     />
+
                     {product.sku && (
                       <span className='absolute top-3 left-3 rounded bg-[#0B1F3A]/90 px-2.5 py-1 text-[11px] font-semibold text-white'>
                         SKU: {product.sku}

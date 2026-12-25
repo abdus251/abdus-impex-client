@@ -92,7 +92,7 @@ export default function Navbar() {
             height={70}
             priority
             sizes='(max-width: 640px) 160px, (max-width: 1024px) 260px, 220px'
-            className='block h-11 w-auto max-w-[155px] object-contain object-center sm:h-14 sm:max-w-[205px] md:h-20 md:max-w-[280px] lg:h-24 lg:max-w-[320px] xl:h-16 xl:max-w-[220px]'
+            className='block h-11 w-auto max-w-38.75 object-contain object-center sm:h-14 sm:max-w-[205px] md:h-20 md:max-w-[280px] lg:h-24 lg:max-w-[320px] xl:h-16 xl:max-w-[220px]'
           />
         </Link>
 

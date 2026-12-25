@@ -574,9 +574,12 @@ export default function AddProductPage() {
 
             {formData.image && (
               <div className='mt-3 flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 p-2'>
-                <img
+                <Image
                   src={formData.image}
                   alt='Product preview'
+                  width={56}
+                  height={56}
+                  unoptimized
                   className='h-14 w-14 rounded-md object-cover'
                 />
                 <span className='truncate text-xs text-gray-600'>

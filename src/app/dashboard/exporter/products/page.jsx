@@ -47,13 +47,12 @@ const ExporterProducts = async () => {
             >
               {/* Product Image */}
               <div className='relative h-48 w-full bg-gray-100 overflow-hidden'>
-                <img
-                  src={
-                    product.image ||
-                    'https://placehold.co/600x400?text=No+Image'
-                  }
+                <Image
+                  src={product.image || '/images/placeholder.png'}
                   alt={product.title || 'Export Product'}
-                  className='h-full w-full object-cover group-hover:scale-105 transition duration-300'
+                  fill
+                  sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                  className='object-cover group-hover:scale-105 transition duration-300'
                 />
                 <span className='absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-gray-800 shadow-xs'>
                   {product.category || 'General'}

@@ -79,17 +79,18 @@ export default function FeaturedProductsCarousel({ products = [] }) {
             return (
               <div
                 key={product._id || idx}
-                className='group relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#DCE3EC] bg-[#F3F6FA]'
+                className='group relative aspect-[16/14] w-full overflow-hidden rounded-xl border border-[#DCE3EC] bg-[#F3F6FA]'
               >
                 <Link
                   href={`/products/${product._id}`}
                   className='block h-full w-full'
                 >
-                  <img
-                    src={imageSrc}
+                  <Image
+                    src={imageSrc || '/images/placeholder.png'}
                     alt={product.title || 'Featured Product'}
-                    loading='lazy'
-                    className='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+                    fill
+                    sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                    className='object-cover transition-transform duration-500 group-hover:scale-105'
                   />
                 </Link>
 

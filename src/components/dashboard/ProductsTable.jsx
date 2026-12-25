@@ -340,10 +340,12 @@ export default function ProductsTable({ initialProducts = [] }) {
             <div className='space-y-4'>
               {viewingProduct.image && (
                 <div className='h-52 w-full overflow-hidden rounded-xl bg-gray-100'>
-                  <img
-                    src={viewingProduct.image}
-                    alt={viewingProduct.title || 'Product image'}
-                    className='h-full w-full object-cover'
+                  <Image
+                    src={viewingProduct?.image || '/images/placeholder.png'}
+                    alt={viewingProduct?.title || 'Product image'}
+                    fill
+                    sizes='(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 800px'
+                    className='object-cover'
                   />
                 </div>
               )}

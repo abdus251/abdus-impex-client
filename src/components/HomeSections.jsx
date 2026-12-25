@@ -14,6 +14,7 @@ import {
   MapPin,
   CheckCircle2,
   Send,
+  Sprout,
 } from 'lucide-react'
 
 import { motion } from 'motion/react'
@@ -21,6 +22,7 @@ import Link from 'next/link'
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
 import FeaturedProductsCarousel from './product/FeaturedProductsCarousel'
+import Image from 'next/image'
 
 // 1. HERO SECTION
 export function Hero() {
@@ -111,21 +113,20 @@ export function Hero() {
 export function ProductCategories() {
   const categories = [
     {
-      title: 'Agricultural Products',
+      title: 'Jute Products',
       description:
-        'Sourcing and supplying agricultural commodities and food-related products.',
-      image:
-        'https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-      icon: Leaf,
-      items: ['Peanuts', 'Grains', 'Dried Fruits', 'Other Agro Products'],
-      href: '/products?category=agriculture',
+        'Sourcing and supplying eco-friendly raw jute and value-added jute products.',
+      image: '/images/busket.jpg', // অথবা আপনার verified HTTPS image URL
+      icon: Sprout,
+      items: ['Raw Jute', 'Jute Bags', 'Jute Yarn', 'Hessian Cloth'],
+      href: '/products?category=jute',
     },
+
     {
-      title: 'Textile Products',
+      title: 'Garment Products',
       description:
         'Connecting textile manufacturers, suppliers and international buyers.',
-      image:
-        'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=900',
+      image: '/images/tshirt.jpg',
       icon: Factory,
       items: ['Cotton Fabrics', 'Garments', 'Textile Materials', 'Yarn'],
       href: '/products?category=garments',
@@ -158,11 +159,13 @@ export function ProductCategories() {
                 key={item.title}
                 className='group overflow-hidden rounded-2xl border border-gray-100 shadow-lg'
               >
-                <div className='h-56 overflow-hidden sm:h-64 md:h-72'>
-                  <img
+                <div className='relative aspect-[4/3] w-full overflow-hidden'>
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className='h-full w-full object-cover transition duration-500 group-hover:scale-105'
+                    fill
+                    sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                    className='object-cover transition duration-500 group-hover:scale-105'
                   />
                 </div>
 
@@ -280,11 +283,16 @@ export function About() {
     >
       <div className='mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:gap-14 lg:px-8'>
         <div className='relative pb-6 sm:pb-4'>
-          <img
-            src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000'
+          <Image
+            src={
+              'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000'
+            }
             alt='Business professionals working together'
-            className='h-[280px] w-full rounded-2xl object-cover sm:h-[360px] md:h-[440px]'
+            width={1000}
+            height={750}
+            className='h-full w-full object-cover sm:h-[360px] md:h-[440px]'
           />
+
           <div className='right-3 bottom-0 rounded-xl bg-green-700 px-5 py-4 text-white shadow-xl sm:-right-4 sm:-bottom-5 sm:px-7 sm:py-6 md:absolute'>
             <h3 className='text-base font-bold sm:text-lg md:text-xl'>
               Global
@@ -330,7 +338,7 @@ export function About() {
 
           <a
             href='#quote'
-            className='mt-8 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-green-700 sm:px-7 sm:py-4 sm:text-base'
+            className='mt-8 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#D4A63C] sm:px-7 sm:py-4 sm:text-base'
           >
             Contact Us <ArrowRight size={18} />
           </a>
@@ -519,10 +527,12 @@ export function GlobalMarket() {
         </div>
 
         <div className='relative'>
-          <img
+          <Image
             src='https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=1000'
             alt='World map and global connections'
-            className='h-[260px] w-full rounded-2xl object-cover sm:h-[360px] md:h-[420px]'
+            width={1000}
+            height={750}
+            className='h-full w-full object-cover rounded-2xl sm:h-[360px] md:h-[420px]'
           />
           <div className='right-4 bottom-4 left-4 rounded-xl bg-white/95 p-4 shadow-lg sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:p-5'>
             <div className='flex items-center gap-3'>

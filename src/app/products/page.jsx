@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 const CATEGORY_TABS = [
@@ -271,13 +272,14 @@ export default async function ProductsPage({ searchParams }) {
               >
                 {/* Product Image */}
                 <div className='relative aspect-[4/3] w-full overflow-hidden bg-[#F3F6FA]'>
-                  <img
+                  <Image
                     src={imageSrc}
                     alt={product.title || 'Export product'}
                     loading='lazy'
+                    width={800}
+                    height={600}
                     className='h-full w-full object-cover transition duration-500 group-hover:scale-105'
                   />
-
                   {product.category && (
                     <span className='absolute top-3 left-3 rounded-full border border-[#D4A63C]/40 bg-[#0B1F3A]/95 px-3 py-1 text-xs font-semibold capitalize text-white shadow-sm'>
                       {product.category}

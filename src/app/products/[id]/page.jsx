@@ -76,10 +76,12 @@ export default async function ProductDetailsPage({ params }) {
           {/* Product Image */}
           <div className='relative'>
             <div className='relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100'>
-              <img
-                src={imageSrc}
+              <Image
+                src={imageSrc || '/images/placeholder.png'}
                 alt={product.title || 'Export product'}
-                className='h-full w-full object-cover'
+                fill
+                sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                className='object-cover'
               />
             </div>
 

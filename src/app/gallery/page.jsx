@@ -202,11 +202,12 @@ export default function GalleryPage() {
                 className='group cursor-pointer overflow-hidden rounded-2xl border border-[#DCE3EC] bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#D4A63C] hover:shadow-md'
               >
                 <div className='relative aspect-16/10 w-full overflow-hidden bg-[#F3F6FA]'>
-                  <img
+                  <Image
                     src={coverImage}
                     alt={item.title}
-                    loading='lazy'
-                    className='h-full w-full object-cover transition duration-300 group-hover:scale-105'
+                    fill
+                    sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                    className='object-cover transition duration-300 group-hover:scale-105'
                   />
 
                   {/* Type Badge */}
@@ -349,9 +350,12 @@ export default function GalleryPage() {
                   />
                 )
               ) : (
-                <img
+                <Image
                   src={activeItem.src}
                   alt={activeItem.title}
+                  width={1200}
+                  height={800}
+                  unoptimized
                   className='mx-auto max-h-[70vh] w-auto object-contain'
                 />
               )}

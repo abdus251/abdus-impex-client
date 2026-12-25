@@ -29,15 +29,13 @@ export default function ProductsGrid({ products = [], onViewDetails }) {
             <div className='space-y-3'>
               {/* Full-width responsive image across devices */}
               <div className='relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-gray-100'>
-                <img
+                <Image
+                  src={imgSrc || '/images/placeholder.png'}
                   alt={product.title || 'Product image'}
-                  className='block h-full w-full object-cover select-none transition-transform duration-500 ease-out hover:scale-105'
-                  loading='lazy'
-                  src={imageSrc}
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/demo1.jpg'
-                  }}
+                  fill
+                  sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+                  className='block object-cover select-none transition-transform duration-500 ease-out hover:scale-105'
+                  onError={() => setImgSrc('/images/placeholder.png')}
                 />
                 <span className='absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-blue-700 backdrop-blur-xs'>
                   {product.category || 'Uncategorized'}
